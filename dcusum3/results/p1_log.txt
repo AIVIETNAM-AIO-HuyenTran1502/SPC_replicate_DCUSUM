@@ -1,0 +1,88 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Downloads\SPC_github\dcusum3\experiments\p1_core.py", line 186, in <module>
+    main()
+  File "D:\Downloads\SPC_github\dcusum3\experiments\p1_core.py", line 181, in main
+    print(fmt(part_spot(reps)))
+              ^^^^^^^^^^^^^^^
+  File "D:\Downloads\SPC_github\dcusum3\experiments\p1_core.py", line 148, in part_spot
+    rls = engine.run_many(specs, reps=reps)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Downloads\SPC_github\dcusum3\engine.py", line 77, in run_many
+    out[i].append(f.result())
+                  ^^^^^^^^^^
+  File "C:\Users\kendr\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "C:\Users\kendr\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt
+== ARL0 (reps=1000000) ==
+    chart params  ARL0_sim    SE  SDRL_sim  ARL0_paper  SDRL_paper  rel_pct   ok  ARL0_exact  ARL0_exact_paper_limits
+shewhart3      I   590.317 0.590   590.323     596.040         NaN   -0.960 True     590.888                  590.888
+shewhart3      S   598.202 0.597   596.841     591.390         NaN    1.152 True     596.972                  861.758
+shewhart3      E   592.600 0.592   592.488     594.370         NaN   -0.298 True     592.670                  592.670
+shewhart3    ISE   198.144 0.197   197.469     200.533     201.733   -1.192 True         NaN                      NaN
+    ewma3      I   587.412 0.582   582.138     584.700         NaN    0.464 True         NaN                      NaN
+    ewma3      S   592.517 0.588   587.910     584.600         NaN    1.354 True         NaN                      NaN
+    ewma3      E   590.496 0.587   586.925     584.400         NaN    1.043 True         NaN                      NaN
+    ewma3    ISE   199.526 0.195   195.497     200.567     196.500   -0.519 True         NaN                      NaN
+   cusum3      I   591.156 0.586   586.221     590.700         NaN    0.077 True         NaN                      NaN
+   cusum3      S   590.237 0.585   584.742     590.800         NaN   -0.095 True         NaN                      NaN
+   cusum3      E   593.418 0.593   592.526     593.300         NaN    0.020 True         NaN                      NaN
+   cusum3    ISE   199.151 0.195   195.147     200.833     196.333   -0.838 True         NaN                      NaN
+   dewma3      I   617.648 0.624   624.255     615.200         NaN    0.398 True         NaN                      NaN
+   dewma3      S   621.194 0.628   627.804     616.800         NaN    0.712 True         NaN                      NaN
+   dewma3      E   616.908 0.638   638.405     617.500         NaN   -0.096 True         NaN                      NaN
+   dewma3    ISE   198.965 0.210   209.501     200.233     209.300   -0.633 True         NaN                      NaN
+  dcusum3      I   581.245 0.566   565.585     581.630         NaN   -0.066 True         NaN                      NaN
+  dcusum3      S   581.924 0.566   565.841     581.710         NaN    0.037 True         NaN                      NaN
+  dcusum3      E   574.956 0.572   572.023     575.670         NaN   -0.124 True         NaN                      NaN
+  dcusum3    ISE   200.213 0.189   189.445     200.533     190.200   -0.159 True         NaN                      NaN
+
+== DCUSUM3: Table 2 và Table 4 ==
+table  delta  ARL_sim  ARL_paper  rel_pct  SDRL_sim  SDRL_paper  MDRL_sim  MDRL_paper  P05_sim  P05_paper  P95_sim  P95_paper   ok
+   T2   0.00  200.213     199.49    0.363   189.445      187.70     143.0       144.0     16.0       17.0    577.0      566.1 True
+   T2   0.10  105.415     103.54    1.811    87.150       85.60      81.0        80.0     14.0       14.0    278.0      273.0 True
+   T2   0.20   45.088      45.53   -0.971    27.805       28.02      40.0        40.0      9.0       10.0     98.0       99.0 True
+   T2   0.40   17.587      17.59   -0.018     8.642        8.54      17.0        17.0      4.0        5.0     33.0       32.0 True
+   T2   0.60    9.377       9.45   -0.774     4.983        5.04       9.0         9.0      3.0        3.0     18.0       18.0 True
+   T2   1.00    3.767       3.76    0.178     1.731        1.71       3.0         3.0      2.0        2.0      7.0        7.0 True
+   T2   1.50    2.135       2.14   -0.230     0.723        0.72       2.0         2.0      1.0        1.0      3.0        3.0 True
+   T2   2.00    1.529       1.53   -0.068     0.534        0.53       2.0         2.0      1.0        1.0      2.0        2.0 True
+   T4   1.05  115.144     114.94    0.177   107.375      107.34      83.0        83.0     10.0       10.0    329.0      328.0 True
+   T4   1.20   31.787      31.77    0.052    28.120       28.06      24.0        24.0      4.0        4.0     88.0       87.0 True
+   T4   1.40   11.190      11.15    0.361     9.037        9.00       9.0         9.0      2.0        2.0     29.0       29.0 True
+   T4   1.60    6.038       6.05   -0.202     4.457        4.48       5.0         5.0      1.0        1.0     15.0       15.0 True
+   T4   2.00    3.028       3.03   -0.057     1.996        2.00       3.0         3.0      1.0        1.0      7.0        7.0 True
+   T4   3.00    1.505       1.50    0.361     0.781        0.78       1.0         1.0      1.0        1.0      3.0        3.0 True
+
+== Chẩn đoán: c_S nếu coi là dịch thuần b1 (không hằng số -> mô hình sai) ==
+ delta   ARL     u  c_S_naive
+ 0.025 76.88 0.266     10.641
+ 0.050 31.86 0.519     10.373
+ 0.075 18.55 0.771     10.275
+ 0.100 12.19 1.025     10.247
+ 0.125  8.46 1.274     10.189
+ 0.150  6.08 1.526     10.176
+ 0.175  4.61 1.777     10.155
+ 0.200  3.69 2.027     10.137
+ 0.225  3.07 2.283     10.147
+ 0.250  2.66 2.526     10.105
+ 0.275  2.34 2.786     10.132
+
+== Table 3 với quy ước dịch độ dốc trên x chưa mã hóa ==
+ delta  ARL_sim  ARL_paper  rel_pct  SDRL_sim  SDRL_paper  MDRL_sim  MDRL_paper  P95_sim  P95_paper   ok
+ 0.025   77.283      76.88    0.524    58.021       57.41      63.0        63.0    191.0      190.0 True
+ 0.050   31.806      31.86   -0.171    17.170       17.20      29.0        30.0     63.0       63.0 True
+ 0.075   18.563      18.55    0.068     9.108        9.07      18.0        18.0     34.0       34.0 True
+ 0.100   12.233      12.19    0.352     6.239        6.21      12.0        12.0     23.0       23.0 True
+ 0.125    8.452       8.46   -0.089     4.551        4.55       7.0         7.0     17.0       17.0 True
+ 0.150    6.080       6.08   -0.004     3.259        3.25       5.0         5.0     13.0       13.0 True
+ 0.200    3.683       3.69   -0.193     1.654        1.66       3.0         3.0      7.0        7.0 True
+ 0.250    2.655       2.66   -0.171     0.993        0.99       2.0         2.0      4.0        4.0 True
+ 0.300    2.112       2.12   -0.362     0.702        0.71       2.0         2.0      3.0        3.0 True
+ 0.400    1.520       1.52   -0.023     0.529        0.53       2.0         2.0      2.0        2.0 True
+ 0.500    1.160       1.16   -0.016     0.367        0.37       1.0         1.0      2.0        2.0 True
+
+== Kiểm điểm Table 5 và Table 6 ==

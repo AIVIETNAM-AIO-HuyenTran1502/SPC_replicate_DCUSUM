@@ -1,0 +1,328 @@
+  nho (ARL≈45) xong (1 s)
+  vua (ARL≈18) xong (1 s)
+  lon (ARL≈6) xong (2 s)
+  2% tuong doi xong (2 s)
+
+== nho (ARL≈45) | lien_tuc ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh                  nhanh nhất
+block                                                                                        
+II (δI)        24.00  22.12   22.19   21.73    22.48        21.50  DEWMA₃ (giới hạn tiệm cận)
+III (δS)       23.92  19.80   19.15   16.54    14.08        16.16                     DCUSUM₃
+IV (δE)        20.40  19.74   17.94   17.54     8.60        17.14                     DCUSUM₃
+V (δI+δS)      22.07  13.60   13.19   12.35     7.33        12.06                     DCUSUM₃
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.12   0.22    0.18    0.19     0.15
+III (δS)        0.08   0.18    0.18    0.28     0.50
+IV (δE)         0.14   0.13    0.21    0.21     0.70
+V (δI+δS)       0.07   0.22    0.23    0.20     0.71
+
+== nho (ARL≈45) | reset ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh                  nhanh nhất
+block                                                                                        
+II (δI)        24.00  22.17   22.32   22.08    22.68        21.87  DEWMA₃ (giới hạn tiệm cận)
+III (δS)       23.92  20.56   21.01   19.40    19.09        19.13                     DCUSUM₃
+IV (δE)        20.40  20.24   19.99   20.78    19.26        20.49                     DCUSUM₃
+V (δI+δS)      22.07  13.89   13.71   13.32    14.46        13.08  DEWMA₃ (giới hạn tiệm cận)
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.12   0.22    0.17    0.18     0.15
+III (δS)        0.10   0.22    0.16    0.22     0.31
+IV (δE)         0.28   0.25    0.25    0.15     0.28
+V (δI+δS)       0.14   0.47    0.41    0.37     0.30
+
+== nho (ARL≈45) | moi_khoi ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh        nhanh nhất
+block                                                                              
+II (δI)        24.00  22.70   22.83   20.32    23.71        22.65  DEWMA₃ (Table 6)
+III (δS)       23.92  22.29   22.50   19.55    23.55        22.11  DEWMA₃ (Table 6)
+IV (δE)        20.40  21.25   20.88   18.38    21.08        22.42  DEWMA₃ (Table 6)
+V (δI+δS)      22.07  14.42   14.71   11.39    16.62        13.89  DEWMA₃ (Table 6)
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.12   0.19    0.13    0.30     0.08
+III (δS)        0.12   0.20    0.14    0.33     0.08
+IV (δE)         0.29   0.19    0.21    0.31     0.18
+V (δI+δS)       0.14   0.39    0.23    0.69     0.14
+
+== vua (ARL≈18) | lien_tuc ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh                  nhanh nhất
+block                                                                                        
+II (δI)        22.16  13.88   13.88   13.35    15.00        13.08  DEWMA₃ (giới hạn tiệm cận)
+III (δS)       22.08   8.57    4.21    3.38     1.78         3.23                     DCUSUM₃
+IV (δE)        14.24  11.85    3.56    5.87     1.04         5.56                     DCUSUM₃
+V (δI+δS)      13.57   4.96    3.92    5.10     1.13         4.99                     DCUSUM₃
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.14   0.51    0.42    0.39     0.25
+III (δS)        0.02   0.29    0.69    0.76     0.95
+IV (δE)         0.06   0.16    0.79    0.65     1.00
+V (δI+δS)       0.06   0.10    0.25    0.24     0.99
+
+== vua (ARL≈18) | reset ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh                  nhanh nhất
+block                                                                                        
+II (δI)        22.16  13.95   13.99   13.53    15.16        13.28  DEWMA₃ (giới hạn tiệm cận)
+III (δS)       22.08  11.99   12.23   10.27    11.83        10.06  DEWMA₃ (giới hạn tiệm cận)
+IV (δE)        14.24  13.85   13.79   15.10    12.85        14.72                     DCUSUM₃
+V (δI+δS)      13.57   5.19    4.87    6.29     5.40         6.24                      CUSUM₃
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.15   0.52    0.42    0.39     0.25
+III (δS)        0.10   0.37    0.29    0.42     0.35
+IV (δE)         0.43   0.37    0.37    0.21     0.40
+V (δI+δS)       0.23   0.58    0.68    0.18     0.50
+
+== vua (ARL≈18) | moi_khoi ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh        nhanh nhất
+block                                                                              
+II (δI)        22.16  14.39   14.71   11.26    16.63        13.95  DEWMA₃ (Table 6)
+III (δS)       22.08  14.99   15.26   11.80    17.41        14.50  DEWMA₃ (Table 6)
+IV (δE)        14.24  15.46   15.00   11.66    14.49        17.36  DEWMA₃ (Table 6)
+V (δI+δS)      13.57   5.42    5.43    3.94     5.95         6.68  DEWMA₃ (Table 6)
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.14   0.40    0.23    0.69     0.14
+III (δS)        0.15   0.39    0.24    0.67     0.13
+IV (δE)         0.43   0.24    0.28    0.50     0.28
+V (δI+δS)       0.22   0.35    0.25    0.89     0.24
+
+== lon (ARL≈6) | lien_tuc ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh nhanh nhất
+block                                                                       
+II (δI)        14.12   5.42     5.2    6.57     5.79         6.48     CUSUM₃
+III (δS)       13.65   1.15     1.0    1.00     1.00         1.00     CUSUM₃
+IV (δE)         5.80   2.39     1.0    1.00     1.00         1.00     CUSUM₃
+V (δI+δS)       2.25   2.04     1.0    1.76     1.00         1.72    DCUSUM₃
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.25   0.65    0.66    0.18     0.48
+III (δS)        0.06   0.93    1.00    1.00     1.00
+IV (δE)         0.17   0.71    1.00    1.00     1.00
+V (δI+δS)       0.45   0.38    1.00    0.73     1.00
+
+== lon (ARL≈6) | reset ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh nhanh nhất
+block                                                                       
+II (δI)        14.12   5.43    5.23    6.66     5.83         6.58     CUSUM₃
+III (δS)       13.65   3.76    3.81    4.21     4.39         4.15      EWMA₃
+IV (δE)         5.80   6.38    5.65    7.64     5.46         7.56    DCUSUM₃
+V (δI+δS)       2.25   2.35    2.17    3.72     1.98         3.68    DCUSUM₃
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.25   0.66    0.67    0.16     0.48
+III (δS)        0.14   0.52    0.46    0.36     0.36
+IV (δE)         0.59   0.40    0.51    0.21     0.51
+V (δI+δS)       0.72   0.44    0.52    0.10     0.67
+
+== lon (ARL≈6) | moi_khoi ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh        nhanh nhất
+block                                                                              
+II (δI)        14.12   5.57    5.60    4.11     6.22         6.81  DEWMA₃ (Table 6)
+III (δS)       13.65   5.44    5.46    3.95     6.02         6.76  DEWMA₃ (Table 6)
+IV (δE)         5.80   7.33    6.46    4.64     6.07         9.56  DEWMA₃ (Table 6)
+V (δI+δS)       2.25   2.43    2.41    1.46     2.14         3.96  DEWMA₃ (Table 6)
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.21   0.37    0.25    0.89     0.23
+III (δS)        0.22   0.35    0.24    0.89     0.24
+IV (δE)         0.56   0.20    0.32    0.69     0.37
+V (δI+δS)       0.65   0.21    0.19    0.99     0.40
+
+== 2% tuong doi | lien_tuc ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh                  nhanh nhất
+block                                                                                        
+II (δI)        23.70  20.25   20.32   19.61    20.97        19.30  DEWMA₃ (giới hạn tiệm cận)
+III (δS)       23.84  19.00   16.94   13.91    10.09        13.55                     DCUSUM₃
+IV (δE)        24.05  23.32   20.93   19.95     6.97        19.60                     DCUSUM₃
+V (δI+δS)      21.23  11.47   11.35   11.28     5.28        11.07                     DCUSUM₃
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.12   0.31    0.24    0.27     0.18
+III (δS)        0.06   0.16    0.25    0.36     0.66
+IV (δE)         0.04   0.05    0.15    0.18     0.78
+V (δI+δS)       0.07   0.18    0.18    0.10     0.81
+
+== 2% tuong doi | reset ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh                  nhanh nhất
+block                                                                                        
+II (δI)        23.70  20.28   20.50   19.92    21.17        19.64  DEWMA₃ (giới hạn tiệm cận)
+III (δS)       23.84  20.32   20.72   18.68    18.16        18.46                     DCUSUM₃
+IV (δE)        24.05  23.88   23.81   23.62    23.10        23.49                     DCUSUM₃
+V (δI+δS)      21.23  11.52   11.47   11.48    12.24        11.27  DEWMA₃ (giới hạn tiệm cận)
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.13   0.32    0.23    0.26     0.17
+III (δS)        0.10   0.21    0.15    0.23     0.34
+IV (δE)         0.12   0.11    0.11    0.09     0.14
+V (δI+δS)       0.15   0.54    0.48    0.34     0.33
+
+== 2% tuong doi | moi_khoi ==  (độ trễ TB đến tín hiệu đầu tiên trong khối; 26 = không phát hiện)
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3  dewma3_hinh        nhanh nhất
+block                                                                              
+II (δI)        23.70  20.88   21.16   18.11    22.52        20.53  DEWMA₃ (Table 6)
+III (δS)       23.84  22.12   22.33   19.59    23.38        21.92  DEWMA₃ (Table 6)
+IV (δE)        24.05  24.58   24.49   22.88    24.77        24.93  DEWMA₃ (Table 6)
+V (δI+δS)      21.23  11.93   12.18    9.19    14.13        11.83  DEWMA₃ (Table 6)
+   P(phát hiện sớm nhất, kể cả hòa):
+chart      shewhart3  ewma3  cusum3  dewma3  dcusum3
+block                                               
+II (δI)         0.12   0.26    0.16    0.42     0.09
+III (δS)        0.12   0.21    0.14    0.33     0.08
+IV (δE)         0.13   0.09    0.09    0.14     0.06
+V (δI+δS)       0.14   0.41    0.25    0.75     0.14
+
+== DCUSUM3 so với đối thủ nhanh nhất (hiệu độ trễ TB, < 0 là DCUSUM3 sớm hơn; KTC 95% bootstrap) ==
+    scenario     mode                set     block       rival  diff_mean   ci_lo   ci_hi  P_dc_earlier  P_dc_later
+nho (ARL≈45) lien_tuc  DEWMA bản Table 6   II (δI)      dewma3      0.751   0.581   0.911         0.139       0.241
+nho (ARL≈45) lien_tuc  DEWMA bản Table 6  III (δS)      dewma3     -2.458  -2.685  -2.217         0.380       0.187
+nho (ARL≈45) lien_tuc  DEWMA bản Table 6   IV (δE)      dewma3     -8.941  -9.242  -8.643         0.573       0.082
+nho (ARL≈45) lien_tuc  DEWMA bản Table 6 V (δI+δS)      dewma3     -5.018  -5.223  -4.792         0.673       0.184
+nho (ARL≈45) lien_tuc DEWMA bản tiệm cận   II (δI) dewma3_hinh      0.983   0.817   1.148         0.132       0.260
+nho (ARL≈45) lien_tuc DEWMA bản tiệm cận  III (δS) dewma3_hinh     -2.079  -2.297  -1.834         0.364       0.205
+nho (ARL≈45) lien_tuc DEWMA bản tiệm cận   IV (δE) dewma3_hinh     -8.543  -8.851  -8.241         0.559       0.090
+nho (ARL≈45) lien_tuc DEWMA bản tiệm cận V (δI+δS) dewma3_hinh     -4.725  -4.937  -4.507         0.660       0.196
+nho (ARL≈45)    reset  DEWMA bản Table 6   II (δI)      dewma3      0.592   0.430   0.745         0.138       0.234
+nho (ARL≈45)    reset  DEWMA bản Table 6  III (δS)      dewma3     -0.319  -0.533  -0.094         0.300       0.250
+nho (ARL≈45)    reset  DEWMA bản Table 6   IV (δE)      cusum3     -0.737  -0.937  -0.535         0.210       0.157
+nho (ARL≈45)    reset  DEWMA bản Table 6 V (δI+δS)      dewma3      1.146   1.000   1.302         0.290       0.500
+nho (ARL≈45)    reset DEWMA bản tiệm cận   II (δI) dewma3_hinh      0.805   0.640   0.963         0.131       0.253
+nho (ARL≈45)    reset DEWMA bản tiệm cận  III (δS) dewma3_hinh     -0.043  -0.270   0.192         0.288       0.269
+nho (ARL≈45)    reset DEWMA bản tiệm cận   IV (δE)      cusum3     -0.737  -0.937  -0.535         0.210       0.157
+nho (ARL≈45)    reset DEWMA bản tiệm cận V (δI+δS) dewma3_hinh      1.382   1.235   1.521         0.276       0.521
+nho (ARL≈45) moi_khoi  DEWMA bản Table 6   II (δI)      dewma3      3.391   3.205   3.595         0.072       0.340
+nho (ARL≈45) moi_khoi  DEWMA bản Table 6  III (δS)      dewma3      3.997   3.763   4.213         0.066       0.386
+nho (ARL≈45) moi_khoi  DEWMA bản Table 6   IV (δE)      dewma3      2.694   2.437   2.957         0.180       0.322
+nho (ARL≈45) moi_khoi  DEWMA bản Table 6 V (δI+δS)      dewma3      5.225   5.065   5.398         0.080       0.738
+nho (ARL≈45) moi_khoi DEWMA bản tiệm cận   II (δI) dewma3_hinh      1.062   0.914   1.213         0.098       0.258
+nho (ARL≈45) moi_khoi DEWMA bản tiệm cận  III (δS) dewma3_hinh      1.435   1.259   1.589         0.097       0.301
+nho (ARL≈45) moi_khoi DEWMA bản tiệm cận   IV (δE)   shewhart3      0.679   0.436   0.923         0.175       0.233
+nho (ARL≈45) moi_khoi DEWMA bản tiệm cận V (δI+δS) dewma3_hinh      2.726   2.603   2.868         0.191       0.612
+vua (ARL≈18) lien_tuc  DEWMA bản Table 6   II (δI)      dewma3      1.646   1.500   1.782         0.237       0.542
+vua (ARL≈18) lien_tuc  DEWMA bản Table 6  III (δS)      dewma3     -1.603  -1.737  -1.488         0.233       0.038
+vua (ARL≈18) lien_tuc  DEWMA bản Table 6   IV (δE)      cusum3     -2.520  -2.677  -2.316         0.210       0.000
+vua (ARL≈18) lien_tuc  DEWMA bản Table 6 V (δI+δS)      cusum3     -2.787  -2.859  -2.710         0.742       0.005
+vua (ARL≈18) lien_tuc DEWMA bản tiệm cận   II (δI) dewma3_hinh      1.913   1.769   2.063         0.224       0.566
+vua (ARL≈18) lien_tuc DEWMA bản tiệm cận  III (δS) dewma3_hinh     -1.451  -1.581  -1.343         0.220       0.041
+vua (ARL≈18) lien_tuc DEWMA bản tiệm cận   IV (δE)      cusum3     -2.520  -2.677  -2.316         0.210       0.000
+vua (ARL≈18) lien_tuc DEWMA bản tiệm cận V (δI+δS)      cusum3     -2.787  -2.859  -2.710         0.742       0.005
+vua (ARL≈18)    reset  DEWMA bản Table 6   II (δI)      dewma3      1.624   1.491   1.752         0.238       0.545
+vua (ARL≈18)    reset  DEWMA bản Table 6  III (δS)      dewma3      1.558   1.372   1.763         0.350       0.500
+vua (ARL≈18)    reset  DEWMA bản Table 6   IV (δE)      cusum3     -0.939  -1.142  -0.701         0.288       0.206
+vua (ARL≈18)    reset  DEWMA bản Table 6 V (δI+δS)      cusum3      0.531   0.480   0.577         0.113       0.344
+vua (ARL≈18)    reset DEWMA bản tiệm cận   II (δI) dewma3_hinh      1.875   1.738   2.006         0.225       0.570
+vua (ARL≈18)    reset DEWMA bản tiệm cận  III (δS) dewma3_hinh      1.767   1.574   1.987         0.342       0.511
+vua (ARL≈18)    reset DEWMA bản tiệm cận   IV (δE)      cusum3     -0.939  -1.142  -0.701         0.288       0.206
+vua (ARL≈18)    reset DEWMA bản tiệm cận V (δI+δS)      cusum3      0.531   0.480   0.577         0.113       0.344
+vua (ARL≈18) moi_khoi  DEWMA bản Table 6   II (δI)      dewma3      5.367   5.192   5.562         0.083       0.748
+vua (ARL≈18) moi_khoi  DEWMA bản Table 6  III (δS)      dewma3      5.610   5.429   5.804         0.085       0.728
+vua (ARL≈18) moi_khoi  DEWMA bản Table 6   IV (δE)      dewma3      2.825   2.562   3.088         0.258       0.478
+vua (ARL≈18) moi_khoi  DEWMA bản Table 6 V (δI+δS)      dewma3      2.010   1.942   2.069         0.040       0.716
+vua (ARL≈18) moi_khoi DEWMA bản tiệm cận   II (δI) dewma3_hinh      2.678   2.535   2.806         0.190       0.615
+vua (ARL≈18) moi_khoi DEWMA bản tiệm cận  III (δS) dewma3_hinh      2.906   2.746   3.065         0.188       0.617
+vua (ARL≈18) moi_khoi DEWMA bản tiệm cận   IV (δE)   shewhart3      0.248   0.019   0.508         0.271       0.329
+vua (ARL≈18) moi_khoi DEWMA bản tiệm cận V (δI+δS)       ewma3      0.534   0.485   0.581         0.100       0.332
+ lon (ARL≈6) lien_tuc  DEWMA bản Table 6   II (δI)      cusum3      0.590   0.551   0.632         0.098       0.357
+ lon (ARL≈6) lien_tuc  DEWMA bản Table 6  III (δS)      cusum3      0.000   0.000   0.000         0.000       0.000
+ lon (ARL≈6) lien_tuc  DEWMA bản Table 6   IV (δE)      cusum3      0.000   0.000   0.000         0.000       0.000
+ lon (ARL≈6) lien_tuc  DEWMA bản Table 6 V (δI+δS)      cusum3     -0.003  -0.006  -0.001         0.002       0.000
+ lon (ARL≈6) lien_tuc DEWMA bản tiệm cận   II (δI)      cusum3      0.590   0.551   0.632         0.098       0.357
+ lon (ARL≈6) lien_tuc DEWMA bản tiệm cận  III (δS)      cusum3      0.000   0.000   0.000         0.000       0.000
+ lon (ARL≈6) lien_tuc DEWMA bản tiệm cận   IV (δE)      cusum3      0.000   0.000   0.000         0.000       0.000
+ lon (ARL≈6) lien_tuc DEWMA bản tiệm cận V (δI+δS)      cusum3     -0.003  -0.006  -0.001         0.002       0.000
+ lon (ARL≈6)    reset  DEWMA bản Table 6   II (δI)      cusum3      0.605   0.565   0.646         0.096       0.359
+ lon (ARL≈6)    reset  DEWMA bản Table 6  III (δS)       ewma3      0.630   0.556   0.703         0.194       0.449
+ lon (ARL≈6)    reset  DEWMA bản Table 6   IV (δE)      cusum3     -0.188  -0.286  -0.089         0.225       0.194
+ lon (ARL≈6)    reset  DEWMA bản Table 6 V (δI+δS)      cusum3     -0.183  -0.199  -0.167         0.220       0.041
+ lon (ARL≈6)    reset DEWMA bản tiệm cận   II (δI)      cusum3      0.605   0.565   0.646         0.096       0.359
+ lon (ARL≈6)    reset DEWMA bản tiệm cận  III (δS)       ewma3      0.630   0.556   0.703         0.194       0.449
+ lon (ARL≈6)    reset DEWMA bản tiệm cận   IV (δE)      cusum3     -0.188  -0.286  -0.089         0.225       0.194
+ lon (ARL≈6)    reset DEWMA bản tiệm cận V (δI+δS)      cusum3     -0.183  -0.199  -0.167         0.220       0.041
+ lon (ARL≈6) moi_khoi  DEWMA bản Table 6   II (δI)      dewma3      2.112   2.037   2.183         0.041       0.729
+ lon (ARL≈6) moi_khoi  DEWMA bản Table 6  III (δS)      dewma3      2.072   1.993   2.146         0.044       0.721
+ lon (ARL≈6) moi_khoi  DEWMA bản Table 6   IV (δE)      dewma3      1.432   1.276   1.582         0.211       0.521
+ lon (ARL≈6) moi_khoi  DEWMA bản Table 6 V (δI+δS)      dewma3      0.672   0.656   0.690         0.001       0.595
+ lon (ARL≈6) moi_khoi DEWMA bản tiệm cận   II (δI)       ewma3      0.645   0.598   0.695         0.091       0.369
+ lon (ARL≈6) moi_khoi DEWMA bản tiệm cận  III (δS)       ewma3      0.584   0.530   0.628         0.096       0.343
+ lon (ARL≈6) moi_khoi DEWMA bản tiệm cận   IV (δE)   shewhart3      0.267   0.132   0.397         0.194       0.324
+ lon (ARL≈6) moi_khoi DEWMA bản tiệm cận V (δI+δS)   shewhart3     -0.113  -0.150  -0.074         0.201       0.321
+2% tuong doi lien_tuc  DEWMA bản Table 6   II (δI)      dewma3      1.360   1.177   1.523         0.167       0.351
+2% tuong doi lien_tuc  DEWMA bản Table 6  III (δS)      dewma3     -3.819  -4.045  -3.553         0.435       0.141
+2% tuong doi lien_tuc  DEWMA bản Table 6   IV (δE)      dewma3    -12.989 -13.307 -12.620         0.624       0.027
+2% tuong doi lien_tuc  DEWMA bản Table 6 V (δI+δS)      dewma3     -6.007  -6.173  -5.819         0.805       0.112
+2% tuong doi lien_tuc DEWMA bản tiệm cận   II (δI) dewma3_hinh      1.668   1.488   1.826         0.157       0.375
+2% tuong doi lien_tuc DEWMA bản tiệm cận  III (δS) dewma3_hinh     -3.457  -3.689  -3.188         0.419       0.155
+2% tuong doi lien_tuc DEWMA bản tiệm cận   IV (δE) dewma3_hinh    -12.633 -12.940 -12.261         0.614       0.030
+2% tuong doi lien_tuc DEWMA bản tiệm cận V (δI+δS) dewma3_hinh     -5.797  -5.967  -5.601         0.798       0.118
+2% tuong doi    reset  DEWMA bản Table 6   II (δI)      dewma3      1.246   1.079   1.388         0.164       0.350
+2% tuong doi    reset  DEWMA bản Table 6  III (δS)      dewma3     -0.525  -0.778  -0.278         0.336       0.263
+2% tuong doi    reset  DEWMA bản Table 6   IV (δE)      dewma3     -0.515  -0.730  -0.308         0.150       0.102
+2% tuong doi    reset  DEWMA bản Table 6 V (δI+δS)      cusum3      0.771   0.652   0.880         0.218       0.427
+2% tuong doi    reset DEWMA bản tiệm cận   II (δI) dewma3_hinh      1.531   1.360   1.686         0.156       0.373
+2% tuong doi    reset DEWMA bản tiệm cận  III (δS) dewma3_hinh     -0.300  -0.551  -0.060         0.331       0.279
+2% tuong doi    reset DEWMA bản tiệm cận   IV (δE) dewma3_hinh     -0.390  -0.583  -0.168         0.149       0.111
+2% tuong doi    reset DEWMA bản tiệm cận V (δI+δS) dewma3_hinh      0.972   0.845   1.085         0.309       0.502
+2% tuong doi moi_khoi  DEWMA bản Table 6   II (δI)      dewma3      4.410   4.184   4.627         0.073       0.481
+2% tuong doi moi_khoi  DEWMA bản Table 6  III (δS)      dewma3      3.789   3.567   4.024         0.078       0.390
+2% tuong doi moi_khoi  DEWMA bản Table 6   IV (δE)      dewma3      1.886   1.678   2.097         0.063       0.154
+2% tuong doi moi_khoi  DEWMA bản Table 6 V (δI+δS)      dewma3      4.937   4.771   5.090         0.074       0.786
+2% tuong doi moi_khoi DEWMA bản tiệm cận   II (δI) dewma3_hinh      1.986   1.840   2.143         0.112       0.397
+2% tuong doi moi_khoi DEWMA bản tiệm cận  III (δS) dewma3_hinh      1.465   1.301   1.621         0.107       0.313
+2% tuong doi moi_khoi DEWMA bản tiệm cận   IV (δE)   shewhart3      0.721   0.574   0.865         0.055       0.111
+2% tuong doi moi_khoi DEWMA bản tiệm cận V (δI+δS) dewma3_hinh      2.295   2.179   2.415         0.229       0.610
+
+[DEWMA bản Table 6] số ô mà mỗi chart có độ trễ TB nhỏ nhất, theo chế độ:
+mode     lien_tuc  moi_khoi  reset
+chart                             
+cusum3          3         0      3
+dcusum3        10         0      7
+dewma3          3        16      5
+ewma3           0         0      1
+[DEWMA bản Table 6] số ô mà mỗi chart có nhiều tín hiệu nhất, theo chế độ:
+mode       lien_tuc  moi_khoi  reset
+chart                               
+cusum3            2         0      2
+dcusum3          11         0      6
+dewma3            3        16      5
+ewma3             0         0      2
+shewhart3         0         0      1
+
+[DEWMA bản tiệm cận] số ô mà mỗi chart có độ trễ TB nhỏ nhất, theo chế độ:
+mode         lien_tuc  moi_khoi  reset
+chart                                 
+cusum3              3         0      2
+dcusum3            10         1      7
+dewma3_hinh         3         8      6
+ewma3               0         3      1
+shewhart3           0         4      0
+[DEWMA bản tiệm cận] số ô mà mỗi chart có nhiều tín hiệu nhất, theo chế độ:
+mode         lien_tuc  moi_khoi  reset
+chart                                 
+cusum3              2         3      2
+dcusum3            11         2      4
+dewma3_hinh         3        11      7
+ewma3               0         0      2
+shewhart3           0         0      1
+
+Hiệu ứng mang sang: P(tín hiệu ngay profile đầu của khối III–V), trung bình mọi kịch bản:
+mode         lien_tuc  moi_khoi  reset
+chart                                 
+cusum3          0.438     0.009  0.058
+dcusum3         0.707     0.024  0.069
+dewma3          0.434     0.149  0.044
+dewma3_hinh     0.442     0.000  0.045
+ewma3           0.230     0.002  0.054
+shewhart3       0.073     0.073  0.073
+
+Thời gian: 3 s

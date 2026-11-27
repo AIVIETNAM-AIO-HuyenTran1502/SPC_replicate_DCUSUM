@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[section]{placeins}
+
+\definecolor{navy}{HTML}{1F3A68}
+\definecolor{ok}{HTML}{1B7F3B}
+\definecolor{bad}{HTML}{B3261E}
+\definecolor{warn}{HTML}{B26A00}
+\definecolor{lightgray}{HTML}{F3F4F6}
+
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{navy}}{\thesubsection.}{0.5em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{Mục lục}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\sffamily\color{gray}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\color{gray}Báo cáo tái tạo kết quả DCUSUM$_3$}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\DC}{DCUSUM$_3$}
+\newcommand{\DE}{DEWMA$_3$}
+\newcommand{\CU}{CUSUM$_3$}
+\newcommand{\EW}{EWMA$_3$}
+\newcommand{\Sh}{Shewhart$_3$}
+\newcommand{\Dat}{\textcolor{ok}{\textbf{Đạt}}}
+\newcommand{\Khong}{\textcolor{bad}{\textbf{Không}}}
+\newcommand{\Dung}{\textcolor{ok}{\textbf{Đúng}}}
+\newcommand{\Sai}{\textcolor{bad}{\textbf{Sai}}}
+
+\newtcolorbox{ketluan}[1][Kết luận]{colback=navy!4,colframe=navy,boxrule=0.6pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,title=#1}
+\newtcolorbox{canhbao}[1][Lưu ý]{colback=bad!4,colframe=bad!70!black,boxrule=0.6pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,title=#1}
+
+\begin{document}
+
+% ---------------- Trang bìa ----------------
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\sffamily\color{navy}\Huge\bfseries Báo cáo tái tạo kết quả\\[4pt] paper DCUSUM$_3$\par}
+\vspace{0.8cm}
+{\large\itshape On data-driven profile monitoring using memory-type control charts\par}
+\vspace{1.2cm}
+\begin{tcolorbox}[colback=lightgray,colframe=lightgray,width=0.85\textwidth,arc=2pt]
+\small
+\begin{tabular}{@{}p{3.3cm}p{9.0cm}@{}}
+\textbf{Phạm vi} & Table 1--7, Figure 3--7, Mục 5 (ứng dụng, Figure 9, bảng phát hiện, ma trận nhầm lẫn)\\
+\textbf{Phương pháp} & Mô phỏng Monte Carlo độc lập bằng Python (numpy), $10^6$ lần lặp cho mỗi điểm bảng, $10^5$ cho mỗi điểm CED\\
+\textbf{Quy mô} & Khoảng 9\,600 cấu hình mô phỏng\\
+\textbf{Mã nguồn} & \texttt{d:\textbackslash Downloads\textbackslash SPC\textbackslash dcusum3\textbackslash}\\
+\textbf{Ngày thực hiện} & 26/11/2026
+\end{tabular}
+\end{tcolorbox}
+\vfill
+\begin{ketluan}[Kết luận chính]
+Toàn bộ phần \textbf{mô phỏng} của paper (Table 1--7, Figure 3--7) \textbf{tái tạo được} trong sai số khoảng 2\%, trừ \Sh{} khi có dịch chuyển. Phần \textbf{ứng dụng} (Mục 5) \textbf{không tái tạo được}: với thiết kế paper mô tả, xác suất có kết quả như paper gần bằng 0. Để khớp số, phải xác định \textbf{10 quy ước cài đặt} mà paper không nêu hoặc in sai, trong đó có 2 lỗi in ở Table 1.
+\end{ketluan}
+\vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- 1 ----------------
+\section{Tóm tắt}
+
+Bảng~\ref{tab:tomtat} cho biết mức tái tạo của từng kết quả trong paper. Một điểm ``đạt'' khi ARL tái tạo lệch không quá 2\% (hoặc 0,06 tuyệt đối với ARL nhỏ), SDRL lệch không quá 3\%, và các phân vị lệch không quá 1 profile.
+
+\begin{table}[h]
+\centering\small
+\caption{Mức tái tạo theo từng kết quả của paper}\label{tab:tomtat}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{4.6cm}c>{\raggedright}p{3.1cm}X}
+\toprule
+\textbf{Kết quả của paper} & \textbf{Số điểm} & \textbf{Mức tái tạo} & \textbf{Ghi chú}\\\midrule
+Table 1: ARL$_0$ riêng và tổng, 5 chart & 20 & \Dat{} 20/20 & Lệch $\le 1{,}4\%$, sau khi sửa 2 lỗi in\\
+Table 2--4: \DC{} (intercept, slope, phương sai) & 123 & \Dat{} 123/123 & ARL, SDRL, MDRL và 6 phân vị; lệch ARL lớn nhất 1,8\%\\
+Table 5: \DC, dịch đồng thời & 49 & \Dat{} 49/49 & Dùng định nghĩa $\delta_S$ khác Table 3\\
+Table 6--7: ARL, SDRL của 5 chart & 165 & \Dat{} 130/132 (4 chart) \newline \textcolor{warn}{\Sh: 11/33} & \Sh{} lệch 4--9\%, chưa giải thích được\\
+Table 6: EQL, RARL, PCI, RMI & 60 & \Dat{} cho 4 chart & Lệch $\le 0{,}07$; RMI là \emph{tổng}\\
+Figure 3 & -- & \Dat & Vẽ lại ở Hình~\ref{fig:p3}\\
+Figure 4--7: CED steady-state & 83 & \Dat{} 83/83 trong 5\% & 74/83 trong 1\%; \DE{} trong hình khác Table 6\\
+Mục 5: bảng phát hiện, ma trận nhầm lẫn, Figure 9 & 200\,000 bộ dữ liệu; 625 điểm số hóa & \Khong{} tái tạo được bằng một bộ dữ liệu & Xác suất $\approx 0$; Figure 9 chỉ khớp bằng \emph{hai} bộ dữ liệu khác nhau (Mục~4.6); 45 cơ chế sinh dữ liệu thay thế đều không tái tạo được (Mục~4.7); làm lại công bằng: \DC{} không dẫn đầu (Mục~4.8)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ketluan}[Năm phát hiện quan trọng nhất]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Table 1 có 2 lỗi in}: $h_E$ của \CU{} là 0,955 (in 0,995); giới hạn $L_S$ dưới của \Sh{} là $-3{,}1431$ (in $-3{,}4131$).
+\item \textbf{RMI trong Table 6 là tổng}, không phải trung bình như Eq.~(20).
+\item \textbf{$\delta_S$ mang hai nghĩa}: Table 3, Figure 5 dịch độ dốc trên $x$ chưa mã hóa ($2,4,6,8$), nên hệ số chặn cũng dịch theo; Table 5, Figure 7 dịch trên $x$ đã mã hóa.
+\item \textbf{Có hai phiên bản \DE}: Table 6 dùng giới hạn chính xác theo thời gian, Figure 4--7 dùng giới hạn tiệm cận. Vị trí ``tốt nhất ở zero-state'' của \DE{} chủ yếu nhờ loại giới hạn này.
+\item \textbf{Mục 5 không tái tạo được}: với dịch chuyển 0,02, các chart chỉ phát ra báo động giả. Dựng ngược Figure 9 cho thấy 5 panel \emph{không thể} đến từ cùng một bộ dữ liệu: \Sh/\EW/\DE{} khớp một bộ, còn \CU/\DC{} (có reset) khớp một bộ khác chứa những cú tăng phương sai khổng lồ. Thử thêm 45 cơ chế sinh dữ liệu thay thế (dịch 2\% tương đối, ngoại lai, đuôi dày, \dots) cũng không có cơ chế nào tái tạo được cả 5 chart cùng lúc. Làm lại thí nghiệm một cách công bằng: \DC{} chỉ ``thắng'' khi chạy liên tục, nhờ báo động kéo dài từ khối trước; khi khởi động lại ở mỗi khối, nó không dẫn đầu ở 15/16 ô.
+\end{enumerate}
+\end{ketluan}
+
+% ---------------- 2 ----------------
+\section{Phương pháp tái tạo}
+
+\subsection{Mô hình và cách sinh dữ liệu}
+Theo Mục 4.1 của paper: profile tuyến tính $Y_{ij}=B_0+B_1X'_i+\varepsilon_{ij}$ với $X'=(-3,-1,1,3)$, $n=4$, $S_{xx}=20$, $B_{00}=13$, $B_{10}=2$, $\sigma_0=1$, ARL$_0$ tổng bằng 200. Vì $x$ đã được mã hóa (tổng bằng 0), ba thống kê $b_0$, $b_1$, MSE độc lập với nhau. Do đó bản tái tạo sinh trực tiếp các thống kê đã chuẩn hóa thay vì sinh từng $Y_{ij}$:
+\begin{gather*}
+z_I=\frac{b_0-B_{00}}{\sigma_0/\sqrt n}=2\,\delta_I+\delta_E Z_1,\qquad
+z_S=\frac{b_1-B_{10}}{\sigma_0/\sqrt{S_{xx}}}=\sqrt{20}\,\delta_S+\delta_E Z_2,\\
+e_E=\frac{\ln\mathrm{MSE}-\ln\sigma_0^2}{\sqrt{\xi(n)}},\qquad \mathrm{MSE}=\sigma_0^2\delta_E^2\,\chi^2_{n-2}/(n-2),\qquad \xi(4)\approx1{,}633.
+\end{gather*}
+Test kiểm định Kolmogorov--Smirnov xác nhận cách sinh trực tiếp này cho cùng phân phối với cách sinh từ $Y$.
+
+\subsection{Mô phỏng run length}
+Mỗi lần mô phỏng chạy đồng thời $10^6$ bộ (replicate) dưới dạng mảng numpy. Ở mỗi profile, các bộ đã báo động được loại khỏi mảng, cho đến khi mọi bộ đều báo động. Với steady-state, $\tau-1$ profile đầu là trong kiểm soát (IC); bộ nào báo động trước $\tau$ bị loại, và
+\[
+\mathrm{CED}(\tau)=\mathrm{E}\left[\mathrm{RL}-\tau+1\mid \mathrm{RL}\ge\tau\right].
+\]
+Việc tính được chia cho 6 tiến trình song song, dùng số ngẫu nhiên chung theo seed. Một cấu hình IC với $10^6$ lần lặp mất khoảng 10 giây.
+
+\subsection{Giá trị đích và dung sai}
+Số liệu Table 1--7 được chép từ ảnh bảng trong PDF; giá trị CED của Figure 4--7 được đọc bằng mắt (83 điểm). Dung sai dùng sai số tương đối (2\% cho ARL) chứ không dùng $|z|\le3$. Lý do: chính số của paper cũng mang sai số Monte Carlo. Ví dụ, ở Table 2 với $\delta_I=0{,}10$, paper ghi 103,5, còn bản tái tạo cho $105{,}4\pm0{,}09$.
+
+% ---------------- 3 ----------------
+\section{Mười quy ước cài đặt đã xác định}
+
+Mỗi quy ước được chọn vì nó là \textbf{biến thể duy nhất khớp} số liệu của paper; các biến thể khác lệch rõ rệt (cột ``Bằng chứng'').
+
+\begin{longtable}{>{\centering}p{0.5cm}>{\raggedright}p{5.6cm}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\caption{Các quy ước cài đặt}\label{tab:quyuoc}\\
+\toprule
+\textbf{\#} & \textbf{Quy ước} & \textbf{Bằng chứng} & \textbf{Paper nói gì}\\\midrule\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Quy ước} & \textbf{Bằng chứng} & \textbf{Paper nói gì}\\\midrule\endhead
+\small 1 & \small Chart phương sai: $(\ln\mathrm{MSE}-\ln\sigma_0^2)/\sqrt{\xi(n)}$, \textbf{không hiệu chỉnh độ chệch} ($\mathrm{E}[\ln\mathrm{MSE}]\approx-0{,}58$), chỉ giám sát phía tăng & \small ARL$_0$ của Shewhart$_E$: 592,7 so với 594,4; bản có hiệu chỉnh cho ARL$_0$ chỉ 22--40 & \small \Sh{} ghi $|Z|$ (hai phía)\\
+\small 2 & \small $\delta_S$ áp trên \textbf{$x$ chưa mã hóa} $(2,4,6,8)$, nên $z_I$ dịch thêm $10\,\delta_S$ & \small Table 3 khớp 41/41; nếu coi là dịch thuần $b_1$ thì không có hệ số thang cố định & \small Định nghĩa trên mô hình mã hóa\\
+\small 3 & \small \textbf{Table 5} dùng $\delta_S$ trên \textbf{$x$ đã mã hóa} & \small 49/49 ô khớp; theo quy ước \#2 thì lệch 36--80\% & \small Không nêu\\
+\small 4 & \small \EW: giới hạn \textbf{tiệm cận}; EWMA$_E$ \textbf{chặn dưới tại $\ln\sigma_0^2$} (kiểu Kim và cộng sự, 2003) & \small ARL$_0$ 590,5 so với 584,4; không chặn thì ARL$_0$ = 4827; giới hạn chính xác lệch tới 38\% ở dịch lớn & \small Không nêu việc chặn\\
+\small 5 & \small \DE{} (Table 6): giới hạn \textbf{chính xác theo thời gian}; DEWMA$_E$ chặn dưới ở cả hai tầng & \small ARL$_0$ 617 so với 615; Table 6 khớp 32/33 & \small Ghi công thức tiệm cận\\
+\small 6 & \small \textbf{Lỗi in:} $h_E$ của \CU{} là \textbf{0,955} & \small In 0,995 thì ARL$_0$ = 737; 0,955 cho 593,4 (paper 593,3) & \small In 0,995\\
+\small 7 & \small \textbf{Lỗi in:} $L_S$ dưới của \Sh{} là $\mathbf{-3{,}1431}$ & \small Giải tích: $-3{,}4131$ cho ARL$_0$ = 862; $-3{,}1431$ cho 597 (paper 591,4) & \small In $-3{,}4131$\\
+\small 8 & \small EQL, RARL: trung bình trên 10 mức có dịch (bỏ điểm IC); \textbf{RMI là tổng} & \small Bản tổng khớp (sai số $\le0{,}18$ do làm tròn), bản trung bình lệch tới 24 & \small Eq.~(20) có hệ số $1/(d+1)$\\
+\small 9 & \small \DE{} trong \textbf{Figure 4--7}: giới hạn \textbf{tiệm cận}, $L$ nhân 0,987 cho ARL$_0$ = 200 & \small $\delta_I=1$, $\tau=1$: hình 5,33; bản này 5,33; bản Table 6 chỉ 2,64 & \small Không nêu\\
+\small 10 & \small Figure 5 theo quy ước \#2, Figure 7 theo quy ước \#3 & \small Khớp các điểm đọc từ hình & \small Không nêu\\
+\bottomrule
+\end{longtable}
+
+% ---------------- 4 ----------------
+\section{Kết quả tái tạo}
+
+\subsection{ARL\texorpdfstring{$_0$}{0} và giới hạn (Table 1)}
+
+\begin{table}[h]
+\centering\small
+\caption{ARL$_0$ mô phỏng / paper ($10^6$ lần lặp; sai số chuẩn khoảng 0,6 cho chart con và 0,2 cho chart tổng)}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Chart} & \textbf{Intercept (I)} & \textbf{Slope (S)} & \textbf{Phương sai (E)} & \textbf{Tổng}\\\midrule
+\Sh & 590,3 / 596,0 & 598,2 / 591,4 & 592,6 / 594,4 & 198,1 / 200,5\\
+\EW & 587,4 / 584,7 & 592,5 / 584,6 & 590,5 / 584,4 & 199,5 / 200,6\\
+\CU & 591,2 / 590,7 & 590,2 / 590,8 & 593,4 / 593,3 & 199,2 / 200,8\\
+\DE & 617,6 / 615,2 & 621,2 / 616,8 & 616,9 / 617,5 & 199,0 / 200,2\\
+\rowcolor{navy!6}\DC & 581,2 / 581,6 & 581,9 / 581,7 & 575,0 / 575,7 & 200,2 / 200,5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DC{} khớp trong sai số Monte Carlo (|lệch| $\le$ 1,7 sai số chuẩn). Ở các chart đối thủ, chính số của paper cũng không nhất quán với nhau. Ví dụ, ba ARL$_0$ riêng của \EW{} (khoảng 584,6) cho ARL$_0$ tổng khoảng 195, trong khi Table 6 in 200,6.
+
+\subsection{Zero-state của \DC{} (Table 2--5)}
+
+Cả \textbf{172/172 điểm đạt} về ARL, SDRL và phân vị (Hình~\ref{fig:p2}). Trong 1\,204 giá trị phân vị (MDRL, P05--P95), 92\% trùng khớp hoàn toàn và 99\% lệch không quá 1 profile.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Tóm tắt so sánh Table 2--5}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Bảng} & \textbf{Số điểm} & \textbf{Đạt ARL/SDRL/phân vị} & \textbf{Lệch ARL max} & \textbf{Lệch trung vị} & \textbf{Phân vị trùng}\\\midrule
+Table 2 (intercept) & 41 & 41 / 41 / 41 & 1,81\% & 0,26\% & 255/287\\
+Table 3 (slope) & 41 & 41 / 41 / 41 & 0,68\% & 0,08\% & 279/287\\
+Table 4 (phương sai) & 41 & 41 / 41 / 41 & 0,55\% & 0,20\% & 274/287\\
+Table 5 (đồng thời) & 49 & 49 / 49 / 49 & 1,47\% & 0,41\% & 301/343\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_p2.png}
+\caption{Table 2--5: ARL tái tạo (đường) so với paper (vòng tròn), thang log. Hàng dưới là sai lệch tương đối; đường gạch đánh dấu dung sai $\pm2\%$.}\label{fig:p2}
+\end{figure}
+
+\begin{canhbao}[Hai định nghĩa $\delta_S$]
+Nếu coi $\delta_S$ là dịch thuần của $b_1$, hệ số thang ước lượng từ Table 3 trôi dần từ 10,6 xuống 10,1 khi $\delta_S$ tăng, tức không có một hệ số cố định nào khớp. Khi dịch độ dốc trên $x$ chưa mã hóa ($\bar x=5$), hệ số chặn ở tâm dữ liệu dịch thêm $5\,\delta_S\sigma_0$, và Table 3 khớp ở mọi điểm. Điều này giải thích vì sao $\delta_S=0{,}2$ cho ARL 3,69, mạnh bất thường so với $S_{xx}=20$. Nhưng Table 5 lại chỉ khớp khi dịch trên $x$ đã mã hóa. Hệ quả: hai bảng dùng hai nghĩa $\delta_S$ khác nhau. Chẳng hạn, ô $(\delta_I,\delta_S)=(0{,}025;0{,}025)$ của Table 5 có ARL 150,5, \emph{lớn hơn} ARL 76,9 khi chỉ dịch $\delta_S=0{,}025$ ở Table 3.
+\end{canhbao}
+
+\subsection{So sánh zero-state 5 chart (Table 6--7, Figure 3)}
+
+Kết quả: \DC{} đạt 33/33 điểm, \CU{} 33/33, \EW{} 32/33, \DE{} 32/33, \Sh{} 11/33. Các thước đo tổng hợp của bốn chart (trừ \Sh) khớp số in trong paper, lệch tối đa 0,07.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{EQL và RMI: tái tạo / paper. Benchmark (EQL nhỏ nhất) là \DE{} ở cả ba tham số.}\label{tab:eql}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Tham số} & \textbf{Thước đo} & \Sh & \EW & \CU & \DE & \DC\\\midrule
+Intercept & EQL & 7,41 / 7,10 & 4,45 / 4,45 & 4,46 / 4,47 & 2,86 / 2,86 & 4,08 / 4,08\\
+ & RMI & 20,14 / 18,83 & 5,15 / 5,14 & 5,28 / 5,32 & 0,00 / 0,00 & 4,16 / 4,16\\
+Slope & EQL & 0,32 / 0,30 & 0,12 / 0,12 & 0,12 / 0,12 & 0,08 / 0,08 & 0,12 / 0,12\\
+ & RMI & 29,50 / 26,85 & 4,25 / 4,20 & 4,62 / 4,56 & 0,04 / 0,03 & 4,32 / 4,30\\
+Phương sai & EQL & \textbf{16,38} / 16,88 & 21,03 / 21,00 & 18,39 / 18,45 & 13,87 / 13,89 & 17,07 / 17,07\\
+ & RMI & \textbf{1,78} / 2,00 & 6,54 / 6,47 & 3,91 / 3,87 & 0,00 / 0,00 & 2,83 / 2,77\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cách tính các thước đo} (xác định bằng cách thử mọi biến thể trên chính số ARL của Table 6):
+\begin{align*}
+\mathrm{EQL}&=\frac1{10}\sum_{\delta\neq\delta_{IC}}\delta^2\,\mathrm{ARL}(\delta), &
+\mathrm{RARL}&=\frac1{10}\sum_{\delta\neq\delta_{IC}}\frac{\mathrm{ARL}(\delta)}{\mathrm{ARL}_{\mathrm{bench}}(\delta)},\\
+\mathrm{PCI}&=\frac{\mathrm{EQL}}{\mathrm{EQL}_{\mathrm{bench}}}, &
+\mathrm{RMI}&=\sum_{\delta\neq\delta_{IC}}\frac{\mathrm{ARL}(\delta)-\mathrm{ARL}_{\min}(\delta)}{\mathrm{ARL}_{\min}(\delta)}.
+\end{align*}
+Công thức RMI là \textbf{tổng}; Eq.~(20) của paper có thêm hệ số $1/(d+1)$, và nếu dùng hệ số đó thì kết quả lệch số in tới 24 đơn vị.
+
+\begin{ketluan}[Kết luận zero-state]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \DE{} là chart tốt nhất ở cả ba tham số. Theo EQL, \DC{} đứng thứ hai ở intercept (4,08), ngang \EW{} và \CU{} ở slope (0,12), và đứng thứ ba ở phương sai.
+\item \textbf{Ở phương sai, \Sh{} tốt hơn \DC} (EQL 16,38 so với 17,07; RMI 1,78 so với 2,83). Câu trong paper nói \DC{} có EQL, RMI thấp hơn \Sh{} là sai ở tham số này.
+\item SDRL của \DC{} thấp nhất ở các dịch nhỏ (ví dụ $\delta_I=0{,}2$: 27,8 so với 40,4 của \DE).
+\end{itemize}
+\end{ketluan}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{p3_figure3.png}
+\caption{Figure 3 vẽ lại. Hàng trên: ARL theo $\delta$ (đường là tái tạo, dấu $\times$ là paper). Hàng giữa và dưới: EQL và RMI (cột đặc là tái tạo, cột gạch là paper).}\label{fig:p3}
+\end{figure}
+
+\subsection{Steady-state (Figure 4--7)}
+
+Thiết lập: 4 chart (\EW, \CU, \DE, \DC), 80 ô (Figure 4--6 mỗi hình 15 mức; Figure 7 có $7\times5=35$ ô), 13 giá trị $\tau$ từ 1 đến 50, tổng 4\,160 điểm. Cả \textbf{83/83 điểm đọc từ hình khớp trong 5\%}, 74 điểm khớp trong 1\%.
+
+\begin{canhbao}[Hai phiên bản \DE]
+Ở $\tau=1$ (zero-state) với $\delta_I=1$, Figure 4 cho CED $\approx5{,}33$, trong khi Table 6 cho 2,6. Bản \DE{} dùng giới hạn tiệm cận (nhân 0,987 để ARL$_0$ = 200) khớp hình ở mọi điểm, kể cả $\tau=1$. Bản giới hạn chính xác của Table 6 thì không. Giới hạn chính xác hẹp ở các profile đầu nên tác dụng giống một headstart (FIR). Vì vậy vị trí benchmark của \DE{} ở Table 6 chủ yếu nhờ loại giới hạn, mà paper không nêu.
+\end{canhbao}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Số ô mà mỗi chart có CED nhỏ nhất (theo tái tạo)}\label{tab:win}
+\begin{tabular}{lll}
+\toprule
+\textbf{Hình} & $\boldsymbol{\tau=1}$ & $\boldsymbol{\tau=50}$\\\midrule
+Figure 4 (intercept, 15 ô) & \DC{} 12, \EW{} 2, \DE{} 1 & \DC{} 11, \CU{} 3, \DE{} 1\\
+Figure 5 (slope, 15 ô) & \DC{} 9, \EW{} 4, \DE{} 2 & \DC{} 8, \CU{} 5, \DE{} 2\\
+Figure 6 (phương sai, 15 ô) & \textbf{\DC{} 15} & \textbf{\DC{} 15}\\
+Figure 7 (đồng thời, 35 ô) & \textbf{\DE{} 24}, \DC{} 7, \EW{} 4 & \textbf{\DE{} 20}, \DC{} 11, \CU{} 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở $\tau=50$, tính trung bình, CED của \DC{} cao hơn chart tốt nhất 2,3\% (Figure 4), 3,5\% (Figure 5), 0\% (Figure 6) và 7,0\% (Figure 7); mức kém nhất là 13,5--14,9\%. Hình~\ref{fig:p4a}--\ref{fig:p4d} là bản vẽ lại.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{p4_figure4.png}
+\caption{Figure 4 vẽ lại (dịch intercept). Đường là tái tạo, vòng tròn là giá trị đọc từ hình gốc.}\label{fig:p4a}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{p4_figure5.png}
+\caption{Figure 5 vẽ lại (dịch slope). \DC{} chỉ thắng từ $\delta_S\ge0{,}225$, không phải từ 0,15.}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{p4_figure6.png}
+\caption{Figure 6 vẽ lại (dịch phương sai). \DC{} có CED nhỏ nhất ở cả 15 ô.}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{p4_figure7.png}
+\caption{Figure 7 vẽ lại (dịch đồng thời; $\delta_S$ trên $x$ đã mã hóa). \DE{} thắng 20/35 ô ở $\tau=50$.}\label{fig:p4d}
+\end{figure}
+
+\FloatBarrier
+\subsection{Ví dụ ứng dụng (Mục 5, Figure 9)}
+
+Thiết kế của paper gồm 125 profile chia 5 khối 25 profile: IC; $\delta_I=0{,}02$; $\delta_S=0{,}02$; $\delta_E=1{,}002$; $\delta_I=\delta_S=0{,}02$. Năm chart chạy liên tục qua các khối, và một ``tín hiệu'' là profile có thống kê chuẩn hóa lớn hơn 1. Bản tái tạo mô phỏng 4\,000 đến 200\,000 bộ dữ liệu độc lập, thử 3 định nghĩa $\delta_S$ và cả hai trường hợp có hoặc không reset chart sau tín hiệu.
+
+\begin{table}[h]
+\centering\small
+\caption{Số tín hiệu trung bình mỗi khối theo đúng thiết kế (không reset; số trong ngoặc là số paper báo cáo)}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Chart} & \textbf{Khối II} & \textbf{Khối III} & \textbf{Khối IV} & \textbf{Khối V} & \textbf{AR kỳ vọng (paper)}\\\midrule
+\Sh & 0,12 (2) & 0,14 (2) & 0,13 (1) & 0,15 (4) & 0,50 (0,52--0,58)\\
+\EW & 0,18 (3) & 0,31 (2) & 0,19 (2) & 0,37 (3) & 0,50 (0,52--0,54)\\
+\CU & 0,27 (8) & 0,47 (3) & 0,30 (3) & 0,60 (6) & 0,50--0,51 (0,56--0,66)\\
+\DE & 0,45 (1) & 0,83 (0) & 0,52 (0) & 0,99 (5) & 0,50--0,51 (0,48--0,58)\\
+\rowcolor{navy!6}\DC & 0,37 (11) & 1,06 (4) & 1,46 (4) & 2,17 (6) & 0,51--0,54 (0,58--0,72)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_p5.png}
+\caption{(a) Phân phối số tín hiệu của \DC{} ở khối II (thang log): $P(\ge11)\approx0{,}7\%$. (b) Đỉnh thống kê chuẩn hóa của \Sh{} ở khối II: không bộ dữ liệu nào vượt 1,5, trong khi paper có đỉnh 3,45. (c) Số tín hiệu khi phóng đại dịch chuyển lên $s$ lần; đường chấm là số của paper.}\label{fig:p5}
+\end{figure}
+
+\begin{canhbao}[Vì sao Mục 5 không tái tạo được]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Shewhart$_3$ là phép kiểm quyết định}, vì chart này không có bộ nhớ. Mẫu tín hiệu 0/2/2/1/4 của paper xuất hiện \textbf{0 lần trong 200\,000} bộ dữ liệu.
+\item \textbf{Đỉnh trên Figure 9 không thể có với $\sigma=1$.} Đỉnh \Sh{} 3,45 lần ngưỡng tương ứng $|z(b_0)|\approx10{,}8$ độ lệch chuẩn, xác suất khoảng $4\cdot10^{-27}$ mỗi profile. Các đỉnh \CU{} khoảng 11 và \DC{} khoảng 19 bật lên rồi về 0 trong một profile; muốn vậy, chart phải được reset và dữ liệu phải có một quan sát lệch 48--59 độ lệch chuẩn. Ngay tại cùng profile 47, cách chuẩn hóa của các chart cũng không nhất quán với nhau.
+\item \textbf{Không có hệ số phóng đại nào giải thích được.} Với $s\approx20$--25 (không reset), \DC{} có khoảng 11 tín hiệu, nhưng đỉnh chỉ khoảng 1,5 và \Sh{} chỉ có 0,3 tín hiệu. Khi có reset, ngay cả $s=50$ cũng chỉ cho khoảng 6 tín hiệu.
+\end{itemize}
+\end{canhbao}
+
+\subsection{Dựng ngược dữ liệu Mục 5 từ Figure 9}
+
+Không có dữ liệu hay seed của tác giả, câu hỏi đặt ra là: có tìm được một bộ dữ liệu nào làm cả 5 panel của Figure 9 (và do đó cả bảng phát hiện, ma trận nhầm lẫn) xuất hiện đúng như paper không? Figure 9 in thống kê của cả 5 chart tại từng profile, tức 625 con số. Mọi chart đều là hàm xác định của cùng các thống kê profile $(z_I,z_S,e_E)$, nên có thể giải ngược.
+
+\paragraph{Bước 1: Số hóa.} Các chấm đỏ và xanh được nhận dạng theo màu. Trục $y$ được hiệu chỉnh bằng tâm các nhãn số. Trục $x$ là một lưới đều, khớp từ tâm các chấm đứng riêng (sai số khoảng 0,4 px) và neo bằng các đường chấm ngăn khối. Vì các chấm chồng lên nhau (rộng khoảng 15 px, cách nhau khoảng 5,9 px), giá trị mỗi chấm được tách bằng cách vẽ lại hợp các elip mẫu rồi so với ảnh gốc. \textbf{Kiểm chứng:} số tín hiệu theo khối và profile phát hiện đầu tiên đếm từ bản số hóa khớp bảng phát hiện của paper ở \textbf{25/25} và \textbf{25/25} ô. Vậy hình và bảng nhất quán với nhau, và bản số hóa đủ tin cậy.
+
+\paragraph{Bước 2: Kiểm tra cận, không cần mô hình.} \Sh{} không có bộ nhớ, nên giá trị của nó tại profile $t$ chặn trên độ lệch dữ liệu tại $t$:
+\[
+|z_I|,|z_S|\le 3{,}41\,Z_{\mathrm{Sh}}(t),\qquad e_E\le 1{,}45\,Z_{\mathrm{Sh}}(t).
+\]
+Mỗi bước CUSUM chỉ tăng được tối đa $(x-k)/h$, nên
+\[
+Z_{\mathrm{CUSUM}}(t)\le Z_{\mathrm{CUSUM}}(t-1)+\max_p\frac{x_{p,\max}-k_p}{h_p}.
+\]
+Cận này đúng dù chart có reset hay không, và đã cộng biên $3\sigma$ cho sai số số hóa.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Số profile mà giá trị trên Figure 9 vượt mức tối đa có thể (nếu 5 chart dùng chung dữ liệu)}\label{tab:bound}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Chart} & \textbf{Số profile vi phạm} & \textbf{Ví dụ (hình / tối đa có thể)}\\\midrule
+\EW & 1 (nhẹ) & \#78: 0,8 / 0,6\\
+\CU & \textbf{13} & \#31: 4,6 / 0,5;\; \#49: 9,1 / 0,8;\; \#73: 6,8 / 1,3;\; \#91: 5,2 / 0,7\\
+\DC & \textbf{14} & \#31: 7,4 / 0,7;\; \#47: 19,1 / 8,2;\; \#49: 15,4 / 1,0;\; \#91: 8,6 / 0,8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi không reset, \CU{} và \DC{} còn rơi xuống \emph{dưới} mức tối thiểu có thể ở 10--12 profile (ví dụ \#48: 0,6 trong khi phải $\ge16{,}3$). Nghĩa là các chart này đã được reset sau tín hiệu, điều paper không nêu.
+
+\paragraph{Bước 3: Dựng ngược bằng tối ưu.} Ẩn số là $(z_I,z_S,e_E)$ của 125 profile, tổng 375 ẩn. Bài toán được giải bằng beam search (giữ 16 nhánh qua từng profile), rồi tinh chỉnh toàn cục bằng Levenberg--Marquardt; hàm mất mát có trọng số theo sai số số hóa của từng panel, cộng một prior $N(0,1)$ yếu. Trên dữ liệu tổng hợp có đáp án, thuật toán tìm lại tín hiệu đúng ở 98--99,7\% số ô. Giới hạn cơ bản: \textbf{không tách được độ lệch hệ số chặn khỏi độ lệch độ dốc}, vì mọi chart dùng giới hạn gần như bằng nhau cho I và S.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Kết quả dựng ngược (phần dư tính theo đơn vị sai số số hóa $\sigma$)}\label{tab:inverse}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{5.2cm}cc>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dựng ngược với} & \textbf{RMS phần dư} & \textbf{Lệch $>5\sigma$} & \textbf{Ô tín hiệu khớp bảng}\\\midrule
+Cả 5 chart, không reset & 20,1 & 53 & 9/25\\
+Cả 5 chart, có reset & 22,2 & 67 & 8/25\\
+Cả 5 chart, có reset, \DE{} bản hình & 22,1 & 50 & 7/25\\
+\rowcolor{navy!6}\textbf{Bộ A:} \Sh{} + \EW{} + \DE & \textbf{2,5} & 16 & \Sh, \EW: 10/10; \DE: 2/5 (sát ngưỡng)\\
+\rowcolor{navy!6}\textbf{Bộ B:} \CU{} + \DC, có reset & \textbf{1,0} & \textbf{0} & \CU: 5/5; \DC: 2/5 (lệch 1 tín hiệu)\\
+Bộ B, không reset & 3,7 & 17 & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Bước 4: Các đỉnh của \CU{}/\DC{} là cú tăng phương sai.} Khi chart nhảy từ gần 0, tỉ số giữa đỉnh \DC{} và đỉnh \CU{} cho biết nguồn gốc cú nhảy: nếu là dịch vị trí ($h$ lớn), tỉ số khoảng 1,41; nếu là tăng phương sai ($h_E$ nhỏ), khoảng 1,73--1,79. Giả thuyết phương sai dự báo đỉnh \DC{} gần như chính xác (Bảng~\ref{tab:spike}).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Dự báo đỉnh \DC{} từ đỉnh \CU{} trên hình, theo hai giả thuyết}\label{tab:spike}
+\begin{tabular}{rccccrcc}
+\toprule
+\textbf{Profile} & \CU & \textbf{\DC{} hình} & \textbf{Nếu ph.\ sai} & \textbf{Nếu vị trí} & \textbf{MSE gấp} & \textbf{\Sh{} hình} & \textbf{Sh$_E$ phải là}\\\midrule
+31 & 4,56 & 7,42 & \textbf{7,46} & 6,37 & 582 & 0,33 & 3,43\\
+47 & 11,17 & 19,13 & \textbf{19,28} & 15,78 & $1{,}9\cdot10^6$ & 3,44 & 7,79\\
+49 & 9,08 & 15,37 & \textbf{15,53} & 12,80 & $1{,}4\cdot10^5$ & 0,38 & 6,41\\
+73 & 6,79 & 11,40 & \textbf{11,43} & 9,54 & 8\,794 & 0,94 & 4,90\\
+91 & 5,25 & 8,62 & \textbf{8,68} & 7,35 & 1\,346 & 0,32 & 3,89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nếu dùng chung dữ liệu, chart phương sai của \Sh{} phải báo động ở mức 3,4--7,8 lần ngưỡng tại chính các profile này; trên hình nó chỉ ở 0,3--0,9. Hơn nữa, các cú tăng phương sai này nằm chủ yếu ở khối II (dịch hệ số chặn), không phải khối IV (dịch phương sai).
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.74\textwidth]{p6_two_datasets.png}
+\caption{Figure 9 chỉ khớp được bằng \emph{hai} bộ dữ liệu khác nhau. Năm hàng trên là bộ A, tái tạo \Sh, \EW, \DE; bốn hàng dưới là bộ B (có reset), tái tạo \CU, \DC. Vòng tròn là giá trị số hóa; đường liền là chart chạy lại trên dữ liệu dựng lại. Hai thanh đầu của mỗi bộ là dữ liệu dựng lại: độ lệch vị trí $\max(|z_I|,|z_S|)$ và $e_E$. Bộ B có các cú tăng $e_E$ từ 5 đến 11 mà bộ A không có.}\label{fig:p6}
+\end{figure}
+
+\begin{ketluan}[Kết luận dựng ngược]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Không có bộ dữ liệu chung nào tái tạo được Figure 9.} Bảng phát hiện và ma trận nhầm lẫn chỉ tái tạo được với \emph{hai} bộ dữ liệu: bộ A cho \Sh, \EW, \DE{} và bộ B (có reset) cho \CU, \DC{} (Hình~\ref{fig:p6}). Như vậy các chart không được so trên cùng dữ liệu, và kết luận ``\DC{} phát hiện nhiều và sớm nhất'' ở Mục 5 không có giá trị so sánh.
+\item Cả hai bộ đều khác xa thiết kế đã mô tả (dịch $0{,}02\sigma$). Bộ A có vài điểm lệch 4--6 độ lệch chuẩn hoặc MSE tăng khoảng 600 lần; bộ B có những cú tăng phương sai tới $1{,}9\cdot10^6$ lần.
+\item Giải thích khả dĩ nhất: chart phương sai của \CU/\DC{} trong ứng dụng bị cài sai (ví dụ dùng MSE thay vì $\ln$MSE, hoặc sai thang chuẩn hóa), hoặc hai nhóm chart chạy trên hai bộ dữ liệu khác nhau. Đây là câu hỏi cụ thể cần gửi tác giả.
+\end{enumerate}
+\end{ketluan}
+
+\subsection{Thử các cơ chế sinh dữ liệu thay thế}
+
+Mục 4.6 hỏi ``dữ liệu nào tạo ra Figure 9''. Mục này hỏi ngược lại: có cơ chế sinh dữ liệu \emph{hợp lý} nào, khác thiết kế đã mô tả, khiến kết quả Mục 5 trở thành kết quả ``bình thường'' không? Dữ liệu được sinh ở mức điểm đo $Y$, nên một điểm đo ngoại lai tác động đồng thời lên $b_0$, $b_1$ và MSE như thực tế. Dưới H0, bộ sinh này khớp kết quả Mục 4.5.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Các giả thuyết đã thử (45 cấu hình $\times$ có/không reset, mỗi cấu hình 20\,000 bộ dữ liệu)}\label{tab:hyp}
+\begin{tabularx}{\textwidth}{l>{\raggedright}p{6.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Mã} & \textbf{Giả thuyết} & \textbf{Tham số}\\\midrule
+H0, H0$'$ & Thiết kế gốc ($\delta=0{,}02$; $\delta_E=1{,}002$), và bản phóng đại & $s=1$; 10; 20\\
+H1 & Dịch \textbf{2\% tương đối}: $B_0$ 13 $\to$ 13,26, $B_1$ 2 $\to$ 2,04 & $\delta_S$ trên $x$ mã hóa / chưa mã hóa; $\delta_E=1{,}002$ / 1,02\\
+H2 & $\sigma$ dữ liệu lớn hơn $\sigma_0$ dùng cho giới hạn & $r=1{,}2$; 1,5\\
+H3 & Ngoại lai từng điểm đo: $Y\mathrel{+}=\pm k\sigma$ với xác suất $\varepsilon$ & $\varepsilon\in\{0{,}5;1;2;5\}\%$, $k\in\{5,10,20,40\}$\\
+H4 & Sai số Student-$t$ (đuôi dày) & $\nu=2{,}5$; 3; 5\\
+H1+H3, H1+H4 & Kết hợp & --\\
+H5 & Ở khối II--V, thỉnh thoảng một profile có $\sigma$ nhân $m$ (gợi ý từ Mục 4.6) & xác suất 8\% / 15\%; $m=10$, 100, 1000\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Thước đo.} Thước đo chính là \emph{tỉ lệ khớp} theo kiểu ABC rejection: tỉ lệ bộ dữ liệu mô phỏng có khối I đúng bằng paper, các khối còn lại lệch $\le1$ tín hiệu (tiêu chí chặt) hoặc tổng khối II--V lệch $\le2$ (tiêu chí nới lỏng). Tôi cũng tính p-value Monte Carlo của khoảng cách chuẩn hóa, nhưng \emph{không} dùng để kết luận: các mô hình ngoại lai mạnh cho p cao chỉ vì chúng phân tán đến mức mọi kết quả đều ``có thể xảy ra''.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Tỉ lệ khớp tốt nhất trên toàn bộ 90 cấu hình}\label{tab:hypres}
+\begin{tabularx}{\textwidth}{l>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Nhóm A} (\Sh, \EW, \DE) & \textbf{Nhóm B} (\CU, \DC) & \textbf{Cả 5 chart}\\\midrule
+Khớp chặt & $\le0{,}01\%$ & 0 & \textbf{0}\\
+Khớp nới lỏng & 1,6\% (H5, 8\%, $\sigma\times10$, \emph{có reset}) & 1,5\% (H1, 2\% tương đối, \emph{không reset}) & \textbf{0 ($<1/20\,000$) ở mọi cấu hình}\\
+Đỉnh khớp Figure 9 ($\times1{,}5$) & Không cấu hình nào & Không cấu hình nào & Không\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_p6h.png}
+\caption{Số tín hiệu và đỉnh mỗi khối dưới bốn giả thuyết tiêu biểu, so với paper (dấu sao). Mô hình dịch chuyển (H0, H1) cho đỉnh quá thấp. Mô hình ngoại lai (H3) báo động ngay cả ở khối I. Mô hình tăng phương sai rời rạc (H5) khớp được số tín hiệu của \Sh{} nhưng đẩy đỉnh của \Sh{} lên quá cao, đồng thời quá ít tín hiệu ở \CU/\DC.}\label{fig:p6h}
+\end{figure}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Vì sao từng họ giả thuyết thất bại (giá trị trung bình mô phỏng so với paper)}\label{tab:hypfail}
+\begin{tabularx}{\textwidth}{>{\raggedright}p{3.6cm}>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Đặc điểm của paper} & \textbf{Dịch chuyển (H0, H1)} & \textbf{Ngoại lai, đuôi dày (H3, H4)} & \textbf{Tăng phương sai rời rạc (H5)}\\\midrule
+Khối I gần như không có tín hiệu, các khối sau có nhiều & Có & \textbf{Không}: \CU{} có 7--8 tín hiệu ở khối I (paper 0) & Có\\
+\CU{} khoảng 8, \DC{} khoảng 11 tín hiệu ở khối II & H1 chỉ 2,7 và 3,3 & Có nếu không reset, nhưng ở mọi khối & Không reset: 12--19; có reset: 2--4\\
+Đỉnh \CU{} khoảng 11, \DC{} khoảng 19 & \textbf{Không} (1--2,5) & \textbf{Không} (3--4,6) & $m=10$: quá thấp (4--6); $m\ge100$: quá cao (30--1800)\\
+\Sh{} chỉ 2 tín hiệu, đỉnh 3,4 ở khối II & Không (0,2 và 0,9) & Đều ở mọi khối & Đúng số tín hiệu, nhưng \Sh{} lên 4--530 lần ngưỡng và \CU{} chỉ có 2 tín hiệu\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ketluan}[Kết luận về các cơ chế sinh dữ liệu thay thế]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Không có cơ chế sinh dữ liệu đơn lẻ, hợp lý nào khiến kết quả Mục 5 trở thành kết quả bình thường.} Với cả 5 chart cùng lúc, tỉ lệ khớp bằng 0 ở mọi cấu hình.
+\item Hai nhóm chart chỉ khớp được một phần, mỗi nhóm cần một cơ chế khác nhau và chế độ reset ngược nhau. Điều này \textbf{độc lập xác nhận} kết luận của Mục 4.6: các chart không được chạy trên cùng dữ liệu với cùng cách cài đặt.
+\item Dịch 2\% tương đối (H1), cách hiểu tự nhiên nhất cho bài toán bám cặn, chỉ giải thích được số lượng tín hiệu của \CU/\DC{} ở mức thô; nó không giải thích được độ lớn đỉnh lẫn mẫu tín hiệu của \Sh/\EW/\DE.
+\end{enumerate}
+\end{ketluan}
+
+\subsection{Làm lại thí nghiệm ứng dụng một cách công bằng}
+
+Mục 4.6--4.7 cho thấy số liệu Mục 5 không tái tạo được. Mục này bỏ qua số liệu cụ thể và hỏi: nếu thí nghiệm được làm đúng, khẳng định ``\DC{} phát hiện nhiều và sớm nhất'' có đúng về mặt thống kê không?
+
+\textbf{Thiết kế.} Giữ cấu trúc của paper: 125 profile, 5 khối $\times$ 25. Dùng bốn kịch bản dịch chuyển phát hiện được, chọn theo ARL của \DC{} ở Table 2--4 (Bảng~\ref{tab:fairsc}); mỗi kịch bản 5\,000 bộ dữ liệu. Có ba chế độ chạy:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{liên tục}: như paper, không reset, trạng thái chart mang sang khối sau;
+\item \textbf{reset}: đặt chart về 0 sau mỗi tín hiệu;
+\item \textbf{mỗi khối}: khởi động lại chart ở đầu mỗi khối. Đây là so sánh sạch nhất.
+\end{itemize}
+Ngoài 5 chart của paper, có thêm \DE{} bản giới hạn tiệm cận (bản trong Figure 4--7), vì bản Table 6 có lợi thế giống headstart mỗi khi khởi động lại. Thước đo là độ trễ đến tín hiệu đầu tiên trong khối (không phát hiện tính là 26). Vì các chart chạy trên \emph{cùng} dữ liệu, có thể so sánh cặp \DC{} với đối thủ nhanh nhất, kèm khoảng tin cậy 95\% bằng bootstrap.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Các kịch bản của thí nghiệm làm lại}\label{tab:fairsc}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Kịch bản} & $\boldsymbol{\delta_I}$ & $\boldsymbol{\delta_S}$ & $\boldsymbol{\delta_E}$\\\midrule
+Nhỏ (ARL của \DC{} $\approx45$) & 0,2 & 0,04 & 1,15\\
+Vừa (ARL $\approx18$) & 0,4 & 0,075 & 1,3\\
+Lớn (ARL $\approx6$) & 0,75 & 0,15 & 1,6\\
+2\% tương đối & 0,26 & 0,04 & 1,02\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_p7.png}
+\caption{(a) Xác suất chart đã báo động ngay ở profile đầu của khối III--V. Khi chạy liên tục, đó là báo động còn sót lại từ khối trước; \Sh{} (không bộ nhớ) là mức nền. (b) Độ trễ phát hiện trung bình, kịch bản vừa: độ trễ 1,0 của \DC{} ở khối IV khi chạy liên tục thành 12,8 khi reset. (c) Số ô (4 kịch bản $\times$ 4 khối) mà mỗi chart có độ trễ nhỏ nhất, theo chế độ chạy.}\label{fig:p7}
+\end{figure}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Số ô (trên 16) mà \DC{} có độ trễ trung bình nhỏ nhất}\label{tab:fairwin}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Đối thủ dùng} & \textbf{Liên tục} & \textbf{Reset} & \textbf{Mỗi khối}\\\midrule
+\DE{} bản Table 6 & 10/16 & 7/16 & \textbf{0/16} (\DE{} thắng 16/16)\\
+\DE{} bản tiệm cận & 10/16 & 7/16 & \textbf{1/16} (\DE{} 8, \Sh{} 4, \EW{} 3)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{So sánh cặp với đối thủ nhanh nhất.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Dịch hệ số chặn (khối II):} \DC{} chậm hơn ở mọi kịch bản và mọi chế độ, từ 0,6 đến 5,4 profile; khoảng tin cậy 95\% không chứa 0.
+\item \emph{Dịch phương sai (khối IV), chế độ reset:} \DC{} nhanh hơn ở 4/4 kịch bản (0,2--0,9 profile), khớp với Figure 6.
+\item \emph{Chế độ mỗi khối:} \DC{} chậm hơn đối thủ tốt nhất ở 15/16 ô (0,25--5,6 profile).
+\end{itemize}
+Số báo động giả trung bình ở khối I tương đương nhau (\Sh{} 0,12; \DC{} 0,12; \CU{} 0,18; \DE{} 0,23--0,39), nên chênh lệch trên không đến từ việc chart này dễ báo động hơn chart kia.
+
+\begin{ketluan}[Kết luận thí nghiệm làm lại]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Thiết kế chạy liên tục của Mục 5 có lợi cho các chart có bộ nhớ dài.} Khi chạy liên tục, 71\% số lần \DC{} đã ở trên ngưỡng ngay khi khối mới bắt đầu (\CU, \DE{} khoảng 44\%; mức nền 7\%). Số tín hiệu và độ chính xác AR trong thiết kế này phản ánh \emph{độ dai dẳng} của báo động nhiều hơn là tốc độ phát hiện.
+\item \textbf{Khi loại bỏ hiệu ứng mang sang, \DC{} không dẫn đầu ở 15/16 ô.} Khẳng định ``\DC{} phát hiện nhiều và sớm nhất'' không được ủng hộ.
+\item \textbf{Ưu điểm có thật của \DC{} là dịch phương sai}: nhanh nhất ở khối IV khi reset, nhất quán với Figure 6. Với dịch hệ số chặn, \DC{} luôn chậm hơn \DE{} hoặc \CU.
+\item \textbf{Đề xuất:} đánh giá ứng dụng bằng nhiều lần lặp, khởi động lại hoặc reset chart giữa các kịch bản, và báo cáo độ trễ phát hiện kèm khoảng tin cậy thay cho AR.
+\end{enumerate}
+\end{ketluan}
+
+% ---------------- 5 ----------------
+\section{Khẳng định của paper và kết quả tái tạo}
+
+\begin{longtable}{>{\raggedright}p{6.3cm}>{\raggedright\arraybackslash}p{9.3cm}}
+\toprule
+\textbf{Khẳng định của paper} & \textbf{Kết quả tái tạo}\\\midrule\endhead
+\DC{} giữ đúng ARL$_0$ = 200 & \Dung{} ($200{,}2\pm0{,}2$)\\
+\DC{} có EQL, RMI thấp hơn \Sh, \EW, \CU & \Dung{} ở intercept; \textbf{ngang} \EW, \CU{} ở slope; \Sai{} ở phương sai (\Sh{} tốt hơn)\\
+\DE{} là benchmark ở zero-state & \Dung{} theo Table 6, nhưng chủ yếu nhờ giới hạn chính xác; bản dùng trong hình chậm gấp đôi ở $\delta_I=1$, $\tau=1$\\
+\DC{} có độ trễ ổn định (SDRL thấp) & \Dung{} ở dịch nhỏ\\
+Steady-state: \DC{} tốt nhất ở $\delta_I=0{,}2$ và $\delta_I\ge1{,}2$; \CU{} nhỉnh hơn ở $0{,}6$--$1{,}0$ & \Dung{} (khi so với \DE{} bản hình)\\
+Steady-state: \DC{} tốt nhất từ $\delta_S\ge0{,}15$ & \Sai: ranh giới thực tế là $\delta_S\ge0{,}225$; ở 0,15 và 0,175 \DC{} không thắng ở $\tau$ nào\\
+Steady-state: \DC{} tốt nhất ở mọi panel phương sai & \Dung{} (15/15 ô)\\
+Dịch đồng thời: \DC{} có độ trễ ngắn nhất trên phần lớn lưới & \Sai: \DC{} thắng 11/35 ô (góc dịch nhỏ), \DE{} thắng 20/35; ở hàng $\delta_I=0{,}5$ \DC{} chậm nhất\\
+Ứng dụng: \DC{} phát hiện nhiều và sớm nhất, AR = 0,72 / 0,58 / 0,58 / 0,62 & \Khong{} tái tạo được: với dịch 0,02 chỉ có báo động giả, AR kỳ vọng khoảng 0,50. Dựng ngược Figure 9 cho thấy \CU/\DC{} và \Sh/\EW/\DE{} chạy trên hai bộ dữ liệu khác nhau, nên phép so sánh không hợp lệ. Làm lại công bằng (Mục 4.8): khẳng định chỉ đúng khi chạy liên tục, nhờ báo động kéo dài; khi khởi động lại mỗi khối, \DC{} thắng 0--1/16 ô, nhưng nhanh nhất với dịch phương sai khi reset\\
+\bottomrule
+\end{longtable}
+
+% ---------------- 6 ----------------
+\section{Điểm còn mở và đề xuất}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{\Sh{} khi có dịch chuyển lệch 4--9\%.} ARL$_0$ khớp sau khi sửa lỗi in, và mô phỏng trùng công thức giải tích. Tuy vậy Table 6 cho thấy chart \Sh{} của paper nhạy hơn với dịch intercept/slope và kém nhạy hơn với dịch phương sai. Chưa tìm được cách cài nào khớp đồng thời. Điều này không ảnh hưởng tới các kết luận về \DC.
+\item \textbf{Mục 5 cần thông tin từ tác giả:} dữ liệu 125 profile (hoặc seed và code sinh dữ liệu), đơn vị của $\delta$ và $\sigma$, chart có reset sau tín hiệu hay không, và cách chuẩn hóa trục $y$ của Figure 9. Câu hỏi cụ thể nhất (Mục~4.6): vì sao các đỉnh của \CU/\DC{} trên Figure 9 chỉ giải thích được bằng những cú tăng phương sai (MSE gấp 28 đến $1{,}9\cdot10^6$ lần) mà panel \Sh{} trong cùng hình không hề cho thấy? Thử 45 cơ chế sinh dữ liệu thay thế (Mục~4.7) cũng không tìm được cách nào tái tạo cả 5 chart cùng lúc. Khi chưa có những thông tin này, bảng phát hiện, ma trận nhầm lẫn và độ chính xác 0,72 không nên được dùng làm bằng chứng cho \DC.
+\item \textbf{Đề xuất sửa paper:} sửa 2 lỗi in ở Table 1; viết lại Eq.~(20) cho đúng với cách tính RMI; nêu rõ định nghĩa $\delta_S$ (trên $x$ đã hay chưa mã hóa) cho từng bảng và hình; nêu rõ loại giới hạn của \EW{} và \DE{} cùng việc chặn dưới các chart phương sai; dùng cùng một phiên bản \DE{} cho cả bảng và hình; sửa các khẳng định về $\delta_S\ge0{,}15$ và về dịch đồng thời; làm lại phần ứng dụng bằng nhiều lần lặp, khởi động lại hoặc reset chart giữa các kịch bản, và báo cáo độ trễ phát hiện kèm khoảng tin cậy thay cho AR (Mục~4.8).
+\end{enumerate}
+
+Danh sách review 1 trang đã được cập nhật theo các kết quả này, ở file \path{Danh_sach_diem_can_review_DCUSUM_v2.docx}.
+
+% ---------------- Phụ lục ----------------
+\appendix
+\section{Mã nguồn và cách chạy lại}
+
+\begin{tabular}{>{\ttfamily}p{4.2cm}p{11cm}}
+\toprule
+\normalfont\textbf{Tệp} & \textbf{Nội dung}\\\midrule
+config.py & Thông số, giới hạn (\texttt{LIMITS}, \texttt{LIMITS\_PAPER}), các quy ước (\texttt{CHART\_KW}, \texttt{CROSS\_SI})\\
+sampler.py & Sinh $(z_I,z_S,e_E)$; \texttt{Shift}, \texttt{Scale}, \texttt{SCALE\_TABLE5}\\
+charts.py & 5 chart vector hóa; \texttt{step()}, \texttt{zstat()}, \texttt{reset()}\\
+engine.py & RL/CED song song, số ngẫu nhiên chung theo seed\\
+metrics.py & ARL, SDRL, phân vị, EQL, RARL, RMI\\
+targets/ & Giá trị đích chép từ paper, cùng các điểm đọc từ Figure 4--7\\
+experiments/ & \texttt{p1\_core}, \texttt{p1\_variants}, \texttt{p2\_zero\_state}, \texttt{p3\_compare}, \texttt{p4\_steady}, \texttt{p5\_application}, \texttt{p6\_digitize\_fig9}, \texttt{p6\_inverse}, \texttt{p6\_analyze}, \texttt{p6\_hypotheses}, \texttt{p7\_fair}\\
+results/ & CSV, log, hình (\texttt{p1\_*} \dots{} \texttt{p6\_*})\\
+REPORT.md & Báo cáo dạng Markdown, kèm phụ lục chi tiết A--F\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Lệnh chạy (từ \texttt{d:\textbackslash Downloads\textbackslash SPC}):
+\begin{verbatim}
+python -m dcusum3.run_all           # toàn bộ, khoảng 35 phút
+python -m dcusum3.run_all --quick   # bản nhanh -> results_quick/, ~5 phút
+python -m dcusum3.experiments.p4_steady --plot-only  # vẽ lại Figure 4-7
+\end{verbatim}
+Biến môi trường \texttt{DCUSUM3\_JOBS} đặt số tiến trình (mặc định 6); \texttt{DCUSUM3\_RESULTS} đặt thư mục kết quả.
+
+\end{document}

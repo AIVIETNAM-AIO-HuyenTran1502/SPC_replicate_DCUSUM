@@ -1,0 +1,5 @@
+variant,ARL0_sim,SE,ARL0_paper,z
+cusum E: K = k không nhân √ξ,215.1,0.39,593.3,-973.5
+cusum E: H = h không nhân √ξ,227.6,0.41,593.3,-886.6
+"cusum E: cả K, H không nhân √ξ",85.9,0.15,593.3,-3280.5
+"cusum E: K, H nhân ξ thay vì √ξ",36610.0,65.6,593.3,549.0

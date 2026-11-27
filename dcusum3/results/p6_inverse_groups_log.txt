@@ -1,0 +1,24 @@
+== Biến thể: nhom_SED ==
+   nhom_SED beam: 25/125, loss tốt nhất 1402 (14 s)
+   nhom_SED beam: 50/125, loss tốt nhất 8426 (46 s)
+   nhom_SED beam: 75/125, loss tốt nhất 12731 (79 s)
+   nhom_SED beam: 100/125, loss tốt nhất 14196 (111 s)
+   nhom_SED beam: 125/125, loss tốt nhất 14590 (145 s)
+   tinh chỉnh: cost 7295 -> 1481 (60 lượt)
+   RMS phần dư 22.32σ; profile lệch > 3σ: 69; shewhart3 1.94, ewma3 2.39, cusum3 34.64, dewma3 3.15, dcusum3 35.66
+== Biến thể: nhom_CU_reset ==
+   nhom_CU_reset beam: 25/125, loss tốt nhất 94 (23 s)
+   nhom_CU_reset beam: 50/125, loss tốt nhất 798 (48 s)
+   nhom_CU_reset beam: 75/125, loss tốt nhất 969 (59 s)
+   nhom_CU_reset beam: 100/125, loss tốt nhất 1155 (80 s)
+   nhom_CU_reset beam: 125/125, loss tốt nhất 1334 (97 s)
+   tinh chỉnh: cost 667 -> 579 (24 lượt)
+   RMS phần dư 40.60σ; profile lệch > 3σ: 124; shewhart3 66.68, ewma3 48.66, cusum3 0.91, dewma3 37.75, dcusum3 1.10
+== Biến thể: nhom_CU_khong_reset ==
+   nhom_CU_khong_reset beam: 25/125, loss tốt nhất 94 (22 s)
+   nhom_CU_khong_reset beam: 50/125, loss tốt nhất 7938 (57 s)
+   nhom_CU_khong_reset beam: 75/125, loss tốt nhất 13431 (92 s)
+   nhom_CU_khong_reset beam: 100/125, loss tốt nhất 13595 (128 s)
+   nhom_CU_khong_reset beam: 125/125, loss tốt nhất 17438 (161 s)
+   tinh chỉnh: cost 8719 -> 2322 (60 lượt)
+   RMS phần dư 41.59σ; profile lệch > 3σ: 125; shewhart3 57.05, ewma3 46.44, cusum3 3.85, dewma3 56.65, dcusum3 3.59

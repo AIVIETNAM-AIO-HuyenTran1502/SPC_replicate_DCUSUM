@@ -1,0 +1,19 @@
+
+== table2: 41/41 điểm đạt cả ARL, SDRL, phân vị ==
+   (21 s)
+
+== table3: 41/41 điểm đạt cả ARL, SDRL, phân vị ==
+   (35 s)
+
+== table4: 41/41 điểm đạt cả ARL, SDRL, phân vị ==
+   (57 s)
+
+== table5: 49/49 điểm đạt cả ARL, SDRL, phân vị ==
+   (95 s)
+
+== Tóm tắt ==
+ table  n  ARL_ok  SDRL_ok  Q_ok  max_abs_ARL_rel_pct  median_abs_ARL_rel_pct
+table2 41      41       41    41                 1.81                    0.26
+table3 41      41       41    41                 0.68                    0.08
+table4 41      41       41    41                 0.55                    0.20
+table5 49      49       49    49                 1.47                    0.41

@@ -1,0 +1,16 @@
+chart,param,coef_name,coef_value,coef_value2,arl0_individual,design
+shewhart3,I,L_I(lower;upper),-3.1401,3.1389,596.04,
+shewhart3,S,L_S(lower;upper),-3.4131,3.1419,591.39,
+shewhart3,E,L_E,1.4506,,594.37,
+ewma3,I,L_I,3.016,,584.7,lambda=0.20
+ewma3,S,L_S,3.019,,584.6,lambda=0.20
+ewma3,E,L_E,1.3723,,584.4,lambda=0.20
+cusum3,I,h_I,4.313,,590.7,k=0.625
+cusum3,S,h_S,4.313,,590.8,k=0.625
+cusum3,E,h_E,0.995,,593.3,k=0.625
+dewma3,I,L_I,2.725,,615.2,lambda1=lambda2=0.20
+dewma3,S,L_S,2.727,,616.8,lambda1=lambda2=0.20
+dewma3,E,L_E,1.073,,617.5,lambda1=lambda2=0.20
+dcusum3,I,h'_I;h''_I,3.029,11.786,581.63,k'=1;k''=0.20
+dcusum3,S,h'_S;h''_S,3.029,11.786,581.71,k'=1;k''=0.20
+dcusum3,E,h'_E;h''_E,0.534,2.535,575.67,k'=1;k''=0.20

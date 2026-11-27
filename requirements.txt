@@ -1,0 +1,5 @@
+﻿numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pillow>=10.0      # chỉ cần cho experiments/p6_digitize_fig9.py

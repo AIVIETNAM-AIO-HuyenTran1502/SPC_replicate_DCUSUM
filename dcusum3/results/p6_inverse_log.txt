@@ -1,0 +1,24 @@
+== Biến thể: khong_reset ==
+   khong_reset beam: 25/125, loss tốt nhất 2107 (22 s)
+   khong_reset beam: 50/125, loss tốt nhất 181512 (56 s)
+   khong_reset beam: 75/125, loss tốt nhất 235410 (88 s)
+   khong_reset beam: 100/125, loss tốt nhất 264510 (119 s)
+   khong_reset beam: 125/125, loss tốt nhất 273094 (151 s)
+   tinh chỉnh: cost 136547 -> 126976 (45 lượt)
+   RMS phần dư 20.13σ; profile lệch > 3σ: 70; shewhart3 14.15, ewma3 12.06, cusum3 25.99, dewma3 14.78, dcusum3 28.04
+== Biến thể: reset ==
+   reset beam: 25/125, loss tốt nhất 3739 (22 s)
+   reset beam: 50/125, loss tốt nhất 204162 (51 s)
+   reset beam: 75/125, loss tốt nhất 233704 (80 s)
+   reset beam: 100/125, loss tốt nhất 266361 (111 s)
+   reset beam: 125/125, loss tốt nhất 315220 (132 s)
+   tinh chỉnh: cost 157610 -> 154652 (37 lượt)
+   RMS phần dư 22.22σ; profile lệch > 3σ: 86; shewhart3 17.78, ewma3 13.78, cusum3 26.94, dewma3 20.02, dcusum3 28.92
+== Biến thể: reset_dewma_hinh ==
+   reset_dewma_hinh beam: 25/125, loss tốt nhất 761 (33 s)
+   reset_dewma_hinh beam: 50/125, loss tốt nhất 197701 (62 s)
+   reset_dewma_hinh beam: 75/125, loss tốt nhất 231675 (98 s)
+   reset_dewma_hinh beam: 100/125, loss tốt nhất 262188 (127 s)
+   reset_dewma_hinh beam: 125/125, loss tốt nhất 307845 (153 s)
+   tinh chỉnh: cost 153922 -> 152664 (46 lượt)
+   RMS phần dư 22.08σ; profile lệch > 3σ: 69; shewhart3 18.04, ewma3 13.60, cusum3 26.79, dewma3 19.51, dcusum3 28.78

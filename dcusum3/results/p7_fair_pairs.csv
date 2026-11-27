@@ -1,0 +1,97 @@
+scenario,mode,set,block,rival,diff_mean,ci_lo,ci_hi,P_dc_earlier,P_dc_later
+nho (ARL≈45),lien_tuc,DEWMA bản Table 6,II (δI),dewma3,0.7512,0.581175,0.9107199999999999,0.139,0.241
+nho (ARL≈45),lien_tuc,DEWMA bản Table 6,III (δS),dewma3,-2.4582,-2.685005,-2.2170950000000005,0.3802,0.1868
+nho (ARL≈45),lien_tuc,DEWMA bản Table 6,IV (δE),dewma3,-8.941,-9.241685,-8.643135,0.5726,0.082
+nho (ARL≈45),lien_tuc,DEWMA bản Table 6,V (δI+δS),dewma3,-5.0178,-5.223205,-4.7919849999999995,0.673,0.184
+nho (ARL≈45),lien_tuc,DEWMA bản tiệm cận,II (δI),dewma3_hinh,0.9828,0.81689,1.148465,0.1318,0.2596
+nho (ARL≈45),lien_tuc,DEWMA bản tiệm cận,III (δS),dewma3_hinh,-2.079,-2.296965,-1.8339350000000003,0.3642,0.205
+nho (ARL≈45),lien_tuc,DEWMA bản tiệm cận,IV (δE),dewma3_hinh,-8.5426,-8.85065,-8.241045000000002,0.5594,0.0898
+nho (ARL≈45),lien_tuc,DEWMA bản tiệm cận,V (δI+δS),dewma3_hinh,-4.7248,-4.93726,-4.50749,0.6602,0.1964
+nho (ARL≈45),reset,DEWMA bản Table 6,II (δI),dewma3,0.5922,0.430255,0.7452399999999999,0.1378,0.2342
+nho (ARL≈45),reset,DEWMA bản Table 6,III (δS),dewma3,-0.319,-0.5329750000000001,-0.09414500000000006,0.2996,0.2502
+nho (ARL≈45),reset,DEWMA bản Table 6,IV (δE),cusum3,-0.7366,-0.93731,-0.5353100000000001,0.2098,0.1572
+nho (ARL≈45),reset,DEWMA bản Table 6,V (δI+δS),dewma3,1.146,1.000085,1.30243,0.2898,0.4996
+nho (ARL≈45),reset,DEWMA bản tiệm cận,II (δI),dewma3_hinh,0.8052,0.64018,0.9631099999999999,0.1308,0.2528
+nho (ARL≈45),reset,DEWMA bản tiệm cận,III (δS),dewma3_hinh,-0.0434,-0.269655,0.19216499999999986,0.2884,0.2688
+nho (ARL≈45),reset,DEWMA bản tiệm cận,IV (δE),cusum3,-0.7366,-0.93731,-0.5353100000000001,0.2098,0.1572
+nho (ARL≈45),reset,DEWMA bản tiệm cận,V (δI+δS),dewma3_hinh,1.3818,1.2346249999999999,1.5210849999999998,0.276,0.5206
+nho (ARL≈45),moi_khoi,DEWMA bản Table 6,II (δI),dewma3,3.3906,3.205385,3.594655,0.0724,0.34
+nho (ARL≈45),moi_khoi,DEWMA bản Table 6,III (δS),dewma3,3.997,3.763355,4.21302,0.0656,0.3858
+nho (ARL≈45),moi_khoi,DEWMA bản Table 6,IV (δE),dewma3,2.6942,2.4373199999999997,2.956825,0.1796,0.3218
+nho (ARL≈45),moi_khoi,DEWMA bản Table 6,V (δI+δS),dewma3,5.2252,5.0653950000000005,5.398034999999999,0.0804,0.7384
+nho (ARL≈45),moi_khoi,DEWMA bản tiệm cận,II (δI),dewma3_hinh,1.0618,0.9135599999999999,1.21345,0.0976,0.2584
+nho (ARL≈45),moi_khoi,DEWMA bản tiệm cận,III (δS),dewma3_hinh,1.435,1.2591800000000002,1.58866,0.0972,0.3014
+nho (ARL≈45),moi_khoi,DEWMA bản tiệm cận,IV (δE),shewhart3,0.6786,0.43616,0.923215,0.1752,0.2326
+nho (ARL≈45),moi_khoi,DEWMA bản tiệm cận,V (δI+δS),dewma3_hinh,2.7258,2.6025699999999996,2.86782,0.1912,0.6122
+vua (ARL≈18),lien_tuc,DEWMA bản Table 6,II (δI),dewma3,1.646,1.5001,1.781915,0.2372,0.5418
+vua (ARL≈18),lien_tuc,DEWMA bản Table 6,III (δS),dewma3,-1.603,-1.73729,-1.488395,0.2326,0.038
+vua (ARL≈18),lien_tuc,DEWMA bản Table 6,IV (δE),cusum3,-2.52,-2.67735,-2.31557,0.2098,0.0004
+vua (ARL≈18),lien_tuc,DEWMA bản Table 6,V (δI+δS),cusum3,-2.787,-2.858615,-2.709985,0.7416,0.0046
+vua (ARL≈18),lien_tuc,DEWMA bản tiệm cận,II (δI),dewma3_hinh,1.9134,1.769335,2.06271,0.2242,0.5664
+vua (ARL≈18),lien_tuc,DEWMA bản tiệm cận,III (δS),dewma3_hinh,-1.4514,-1.58062,-1.3431899999999999,0.2196,0.041
+vua (ARL≈18),lien_tuc,DEWMA bản tiệm cận,IV (δE),cusum3,-2.52,-2.67735,-2.31557,0.2098,0.0004
+vua (ARL≈18),lien_tuc,DEWMA bản tiệm cận,V (δI+δS),cusum3,-2.787,-2.858615,-2.709985,0.7416,0.0046
+vua (ARL≈18),reset,DEWMA bản Table 6,II (δI),dewma3,1.6236,1.490595,1.75241,0.2382,0.545
+vua (ARL≈18),reset,DEWMA bản Table 6,III (δS),dewma3,1.5578,1.37235,1.7629199999999996,0.35,0.5
+vua (ARL≈18),reset,DEWMA bản Table 6,IV (δE),cusum3,-0.9388,-1.142335,-0.700785,0.2876,0.2062
+vua (ARL≈18),reset,DEWMA bản Table 6,V (δI+δS),cusum3,0.531,0.48017000000000004,0.576615,0.113,0.3442
+vua (ARL≈18),reset,DEWMA bản tiệm cận,II (δI),dewma3_hinh,1.8752,1.73836,2.0062200000000003,0.2254,0.5704
+vua (ARL≈18),reset,DEWMA bản tiệm cận,III (δS),dewma3_hinh,1.767,1.57435,1.9874749999999999,0.3422,0.5108
+vua (ARL≈18),reset,DEWMA bản tiệm cận,IV (δE),cusum3,-0.9388,-1.142335,-0.700785,0.2876,0.2062
+vua (ARL≈18),reset,DEWMA bản tiệm cận,V (δI+δS),cusum3,0.531,0.48017000000000004,0.576615,0.113,0.3442
+vua (ARL≈18),moi_khoi,DEWMA bản Table 6,II (δI),dewma3,5.3666,5.192089999999999,5.561805,0.0826,0.7482
+vua (ARL≈18),moi_khoi,DEWMA bản Table 6,III (δS),dewma3,5.6098,5.428865,5.80414,0.0854,0.7278
+vua (ARL≈18),moi_khoi,DEWMA bản Table 6,IV (δE),dewma3,2.8252,2.56221,3.0878799999999997,0.2578,0.4778
+vua (ARL≈18),moi_khoi,DEWMA bản Table 6,V (δI+δS),dewma3,2.0102,1.941725,2.06902,0.0398,0.7162
+vua (ARL≈18),moi_khoi,DEWMA bản tiệm cận,II (δI),dewma3_hinh,2.6782,2.535345,2.8055,0.19,0.6152
+vua (ARL≈18),moi_khoi,DEWMA bản tiệm cận,III (δS),dewma3_hinh,2.9062,2.745975,3.06506,0.1878,0.6174
+vua (ARL≈18),moi_khoi,DEWMA bản tiệm cận,IV (δE),shewhart3,0.2482,0.018775000000000003,0.5076149999999996,0.2708,0.329
+vua (ARL≈18),moi_khoi,DEWMA bản tiệm cận,V (δI+δS),ewma3,0.5338,0.484785,0.58062,0.0998,0.3318
+lon (ARL≈6),lien_tuc,DEWMA bản Table 6,II (δI),cusum3,0.5898,0.551185,0.63202,0.0976,0.3566
+lon (ARL≈6),lien_tuc,DEWMA bản Table 6,III (δS),cusum3,0.0,0.0,0.0,0.0,0.0
+lon (ARL≈6),lien_tuc,DEWMA bản Table 6,IV (δE),cusum3,0.0,0.0,0.0,0.0,0.0
+lon (ARL≈6),lien_tuc,DEWMA bản Table 6,V (δI+δS),cusum3,-0.0034,-0.006,-0.0014,0.0022,0.0
+lon (ARL≈6),lien_tuc,DEWMA bản tiệm cận,II (δI),cusum3,0.5898,0.551185,0.63202,0.0976,0.3566
+lon (ARL≈6),lien_tuc,DEWMA bản tiệm cận,III (δS),cusum3,0.0,0.0,0.0,0.0,0.0
+lon (ARL≈6),lien_tuc,DEWMA bản tiệm cận,IV (δE),cusum3,0.0,0.0,0.0,0.0,0.0
+lon (ARL≈6),lien_tuc,DEWMA bản tiệm cận,V (δI+δS),cusum3,-0.0034,-0.006,-0.0014,0.0022,0.0
+lon (ARL≈6),reset,DEWMA bản Table 6,II (δI),cusum3,0.6052,0.5645749999999999,0.646205,0.0958,0.3592
+lon (ARL≈6),reset,DEWMA bản Table 6,III (δS),ewma3,0.6304,0.555755,0.70341,0.1936,0.449
+lon (ARL≈6),reset,DEWMA bản Table 6,IV (δE),cusum3,-0.1876,-0.286205,-0.08936000000000004,0.2252,0.1938
+lon (ARL≈6),reset,DEWMA bản Table 6,V (δI+δS),cusum3,-0.1832,-0.1986,-0.1674,0.2198,0.0412
+lon (ARL≈6),reset,DEWMA bản tiệm cận,II (δI),cusum3,0.6052,0.5645749999999999,0.646205,0.0958,0.3592
+lon (ARL≈6),reset,DEWMA bản tiệm cận,III (δS),ewma3,0.6304,0.555755,0.70341,0.1936,0.449
+lon (ARL≈6),reset,DEWMA bản tiệm cận,IV (δE),cusum3,-0.1876,-0.286205,-0.08936000000000004,0.2252,0.1938
+lon (ARL≈6),reset,DEWMA bản tiệm cận,V (δI+δS),cusum3,-0.1832,-0.1986,-0.1674,0.2198,0.0412
+lon (ARL≈6),moi_khoi,DEWMA bản Table 6,II (δI),dewma3,2.1118,2.03693,2.183055,0.041,0.729
+lon (ARL≈6),moi_khoi,DEWMA bản Table 6,III (δS),dewma3,2.0718,1.9927599999999999,2.1462149999999998,0.0436,0.7206
+lon (ARL≈6),moi_khoi,DEWMA bản Table 6,IV (δE),dewma3,1.4324,1.27638,1.581915,0.211,0.5214
+lon (ARL≈6),moi_khoi,DEWMA bản Table 6,V (δI+δS),dewma3,0.6716,0.655995,0.689805,0.0014,0.5946
+lon (ARL≈6),moi_khoi,DEWMA bản tiệm cận,II (δI),ewma3,0.6454,0.5975900000000001,0.694815,0.091,0.369
+lon (ARL≈6),moi_khoi,DEWMA bản tiệm cận,III (δS),ewma3,0.5838,0.53039,0.628235,0.0962,0.3434
+lon (ARL≈6),moi_khoi,DEWMA bản tiệm cận,IV (δE),shewhart3,0.267,0.13198000000000001,0.397215,0.1944,0.324
+lon (ARL≈6),moi_khoi,DEWMA bản tiệm cận,V (δI+δS),shewhart3,-0.1132,-0.149615,-0.0742,0.2014,0.321
+2% tuong doi,lien_tuc,DEWMA bản Table 6,II (δI),dewma3,1.36,1.17683,1.52304,0.167,0.3512
+2% tuong doi,lien_tuc,DEWMA bản Table 6,III (δS),dewma3,-3.8188,-4.04516,-3.55314,0.4354,0.141
+2% tuong doi,lien_tuc,DEWMA bản Table 6,IV (δE),dewma3,-12.9886,-13.30657,-12.619885,0.6236,0.027
+2% tuong doi,lien_tuc,DEWMA bản Table 6,V (δI+δS),dewma3,-6.0068,-6.173254999999999,-5.818905,0.805,0.1124
+2% tuong doi,lien_tuc,DEWMA bản tiệm cận,II (δI),dewma3_hinh,1.668,1.487875,1.826285,0.157,0.3748
+2% tuong doi,lien_tuc,DEWMA bản tiệm cận,III (δS),dewma3_hinh,-3.4572,-3.689055,-3.1877950000000004,0.419,0.1546
+2% tuong doi,lien_tuc,DEWMA bản tiệm cận,IV (δE),dewma3_hinh,-12.6332,-12.940425000000001,-12.260645,0.614,0.0302
+2% tuong doi,lien_tuc,DEWMA bản tiệm cận,V (δI+δS),dewma3_hinh,-5.7972,-5.96721,-5.600515,0.7978,0.1182
+2% tuong doi,reset,DEWMA bản Table 6,II (δI),dewma3,1.2462,1.07927,1.3878799999999998,0.1644,0.3504
+2% tuong doi,reset,DEWMA bản Table 6,III (δS),dewma3,-0.5248,-0.778255,-0.27844500000000016,0.3358,0.2634
+2% tuong doi,reset,DEWMA bản Table 6,IV (δE),dewma3,-0.515,-0.7300599999999999,-0.308185,0.1504,0.102
+2% tuong doi,reset,DEWMA bản Table 6,V (δI+δS),cusum3,0.7712,0.652195,0.8802599999999999,0.218,0.4266
+2% tuong doi,reset,DEWMA bản tiệm cận,II (δI),dewma3_hinh,1.531,1.3595949999999999,1.6861199999999998,0.1558,0.3734
+2% tuong doi,reset,DEWMA bản tiệm cận,III (δS),dewma3_hinh,-0.3002,-0.551355,-0.060310000000000086,0.3306,0.2788
+2% tuong doi,reset,DEWMA bản tiệm cận,IV (δE),dewma3_hinh,-0.39,-0.58287,-0.1675000000000001,0.1494,0.111
+2% tuong doi,reset,DEWMA bản tiệm cận,V (δI+δS),dewma3_hinh,0.972,0.844895,1.085095,0.3088,0.5022
+2% tuong doi,moi_khoi,DEWMA bản Table 6,II (δI),dewma3,4.41,4.184349999999999,4.6271949999999995,0.073,0.481
+2% tuong doi,moi_khoi,DEWMA bản Table 6,III (δS),dewma3,3.7888,3.567375,4.024255,0.0778,0.3902
+2% tuong doi,moi_khoi,DEWMA bản Table 6,IV (δE),dewma3,1.8864,1.677765,2.0971499999999996,0.0626,0.1544
+2% tuong doi,moi_khoi,DEWMA bản Table 6,V (δI+δS),dewma3,4.9366,4.77141,5.089715,0.0742,0.786
+2% tuong doi,moi_khoi,DEWMA bản tiệm cận,II (δI),dewma3_hinh,1.9862,1.839565,2.142905,0.1122,0.3966
+2% tuong doi,moi_khoi,DEWMA bản tiệm cận,III (δS),dewma3_hinh,1.4646,1.30118,1.6212849999999999,0.1072,0.3132
+2% tuong doi,moi_khoi,DEWMA bản tiệm cận,IV (δE),shewhart3,0.7212,0.5739799999999999,0.8648549999999999,0.0546,0.1108
+2% tuong doi,moi_khoi,DEWMA bản tiệm cận,V (δI+δS),dewma3_hinh,2.2954,2.1786,2.415205,0.2294,0.6102
